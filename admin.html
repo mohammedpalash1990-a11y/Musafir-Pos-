@@ -283,7 +283,7 @@ const ADMIN='mohammedpalash1990@gmail.com';
 const app=initializeApp({apiKey:"AIzaSyDzeJEmyQi8vbRr4jnFoaygyU6Afd351Y4",authDomain:"index-9d688.firebaseapp.com",projectId:"index-9d688",storageBucket:"index-9d688.firebasestorage.app",messagingSenderId:"385223961831",appId:"1:385223961831:web:48738d8e14c8b6c2a7c642"});
 const auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let rows=[],user=null,pg='ov',lim=25,flt='all',cfg={},q='',hf='all';
+let rows=[],user=null,pg=(()=>{try{const v=localStorage.getItem('adm_pg');return v&&/^(ov|acc|health|plans|pay|ins|feat|set(-[a-z]+)?)$/.test(v)?v:'ov'}catch(e){return 'ov'}})(),lim=25,flt='all',cfg={},q='',hf='all';
 const DAY=864e5,LIFE=4102444800000,isLife=t=>+t>=LIFE,pad2=n=>('0'+n).slice(-2),fmt=t=>{if(!t)return '-';if(isLife(t))return 'Lifetime';const d=new Date(+t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
 const addMon=(t,m)=>{const d=new Date(+t),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,dim));return d.getTime()};
 const addM=(t,m)=>addMon(Math.max(+t||0,Date.now()),m);
@@ -322,7 +322,7 @@ window.sFold=()=>{const h=document.documentElement;h.classList.toggle('arail');t
 try{if(localStorage.getItem('adm_rail')=='1'&&innerWidth>820)document.documentElement.classList.add('arail')}catch(e){}
 let _pt=null,_first=true;
 function sPill(){const s=document.getElementById('side'),n=s&&s.querySelector('.nav.on');let p=s&&s.querySelector('.sdp');if(!s)return;if(!n){if(p)p.style.opacity=0;return}if(!p){p=document.createElement('i');p.className='sdp';s.insertBefore(p,s.firstChild);if(_pt!=null){p.style.transition='none';p.style.transform='translateY('+_pt+'px)';p.style.height=n.offsetHeight+'px';void p.offsetWidth;p.style.transition=''}}p.style.opacity=1;p.style.height=n.offsetHeight+'px';p.style.transform='translateY('+n.offsetTop+'px)';_pt=n.offsetTop}
-function draw(){const _o=$('#side .nav.on');if(_o)_pt=_o.offsetTop;$('#side').innerHTML=sideH();requestAnimationFrame(()=>{sPill();if(_first){_first=false;setTimeout(()=>$('#side').classList.remove('first'),1200)}});$('#side').classList.remove('open');$('#scrim').classList.remove('on');
+function draw(){try{localStorage.setItem('adm_pg',pg)}catch(e){}const _o=$('#side .nav.on');if(_o)_pt=_o.offsetTop;$('#side').innerHTML=sideH();requestAnimationFrame(()=>{sPill();if(_first){_first=false;setTimeout(()=>$('#side').classList.remove('first'),1200)}});$('#side').classList.remove('open');$('#scrim').classList.remove('on');
  const p=pg=='ov'?ovH():pg=='acc'?accH():pg=='health'?healthH():pg=='plans'?plansH():pg=='pay'?payH():pg=='ins'?insH():pg=='feat'?featH():pg=='set'?setMenu():setPage();$('#main').innerHTML=p;afterDraw()}
 const LANGN={en:'English',bn:'বাংলা',ar:'العربية',bi:'বাংলা + English',abi:'العربية + English'},KINDN={coffee:'Coffee shop',restaurant:'Restaurant',fast:'Fast food',mart:'Supermarket'};
 function accH(){const all=rows.map(r=>({r,s:stOf(r)})),cnt=k=>all.filter(x=>x.s.k==k).length;
