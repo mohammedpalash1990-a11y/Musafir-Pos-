@@ -603,18 +603,22 @@ html.r11 #lgn .lgF>*{width:100%;max-width:440px;margin-left:auto;margin-right:au
 html.r11 #lgn[dir=rtl],html.r11 #lgn{direction:ltr}
 html.r11 #lgn .lgF input,html.r11 #lgn .lgF select,html.r11 #lgn .lgF h2,html.r11 #lgn .lgF .sub,html.r11 #lgn .lgP h3,html.r11 #lgn .lgP p{unicode-bidi:plaintext}
 @media(max-width:700px){
- html.r11 #lgn .lgS{grid-template-columns:1fr;grid-template-rows:auto 1fr}
- html.r11 #lgn .lgP{clip-path:polygon(0 0,100% 0,100% 90%,0 100%);margin:0;padding:max(18px,env(safe-area-inset-top)) 22px 34px;gap:8px;justify-content:flex-start}
- html.r11 #lgn .lgP h3{font-size:clamp(26px,8vw,36px)}html.r11 #lgn .lgP .bn{margin-bottom:10px}html.r11 #lgn .lgP p{margin:0}
- html.r11 #lgn .lgF{padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));gap:10px;justify-content:center}
- html.r11 #lgn .lgF>*{max-width:none}}
-@media(max-width:700px) and (min-height:640px){html.r11 #lgn .lgP h3{display:block}html.r11 #lgn .lgP .kick{display:flex}html.r11 #lgn .lgP p{display:block;font-size:13.5px}html.r11 #lgn .lgP{padding-bottom:40px}}
+ html.r11 #lgn .lgS{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:minmax(0,1fr)}
+ html.r11 #lgn .lgP{clip-path:polygon(0 0,100% 0,90% 100%,0 100%);margin:0;padding:max(60px,calc(env(safe-area-inset-top) + 52px)) 26px 24px 16px;gap:10px;justify-content:center}
+ html.r11 #lgn .lgP .bn{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;margin:0;font-size:13px;gap:7px}html.r11 #lgn .lgP .bn img,html.r11 #lgn .lgP .bn svg{width:26px;height:26px}
+ html.r11 #lgn .lgP .kick{display:none}html.r11 #lgn .lgP h3{display:block;font-size:clamp(24px,5.4vw,34px)}html.r11 #lgn .lgP p{display:block;font-size:11.5px;line-height:1.5;margin:0}
+ html.r11 #lgn .lgF{padding:max(18px,env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom,0px)) 22px;gap:10px;justify-content:center;overflow:auto}
+ html.r11 #lgn .lgF>*{max-width:none}html.r11 #lgn .lgF h2{font-size:22px}
+ html.r11 #lgn .lgF .grp input,html.r11 #lgn .lgF .grp select{height:42px}html.r11 #lgn .lgGo{height:44px}}
 @media(max-height:520px){html.r11 #lgn .lgS{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-rows:minmax(0,1fr)!important}
  html.r11 #lgn .lgP{display:flex!important;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);padding:14px 26px 14px 20px!important;justify-content:center}
  html.r11 #lgn .lgP h3{display:block!important;font-size:24px!important}html.r11 #lgn .lgP p,html.r11 #lgn .lgP .kick{display:none!important}html.r11 #lgn .lgP .bn{position:absolute;top:12px;left:16px;margin:0}
  html.r11 #lgn .lgF{padding:8px 24px!important;gap:6px!important;justify-content:center}html.r11 #lgn .lgF>*{max-width:420px}
  html.r11 #lgn .lgF .sub,html.r11 #lgn .lgF .mute:last-child{display:none}html.r11 #lgn .lgF h2{font-size:20px!important;margin:0 auto}
  html.r11 #lgn .lgF .grp input,html.r11 #lgn .lgF .grp select{height:38px!important}html.r11 #lgn .lgGo{height:40px!important}html.r11 #lgn .lgF .grp>b{margin-bottom:3px!important}}
+/* P11 phones: show the page at the size it has when the browser is at ~74% (uses the app's own --dz scale) */
+@media(max-width:859px){html.r11{--dz:.74}}
+html.r11 .pgh{flex-wrap:wrap;align-items:center}html.r11 .pgh h2{order:3;flex:1 1 100%;display:flex;align-items:center;gap:10px;white-space:normal;font-size:24px}
 </style>
 </head><body>
 <header><div class="brand"><span id="blg" style="display:flex"><svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FFF8E7"/><g transform="translate(32 33) scale(.056) translate(-631 -469)"><polygon points="532,262 604,404 470,676 304,676" fill="#C4903A" stroke="#C4903A" stroke-width="16" stroke-linejoin="round"/><polygon points="720,262 958,676 500,676" fill="#0A4540" stroke="#0A4540" stroke-width="16" stroke-linejoin="round"/></g></svg></span><h1 id="shop">Musafir Cafe</h1></div><div class="hr"><button class="v2b" id="relbtn" onclick="relUpdate()" hidden>⬆ Update</button><button class="v2b" id="v2btn" onclick="v2Update()" hidden>⬆ Update</button><div id="hnav"></div><button class="hic" id="lastBtn" onclick="lastInv()" aria-label="Last invoice"></button><button class="chip" id="recentBtn" onclick="window.RCQ='';window.RCALL=false;showRecent()" style="border:0;cursor:pointer">⏱</button><button class="chip" id="today" onclick="showRecent()" style="border:0;cursor:pointer"></button><button class="av" id="av" aria-label="Account" onclick="admOpen()"></button></div></header>
@@ -2350,6 +2354,8 @@ var _rl11=rcRecList;rcRecList=function(){var h=_rl11.apply(this,arguments);retur
 var _st11=setTheme;setTheme=function(m){if(!r11On())return _st11(m);var ev=window.event,x=ev&&ev.clientX!=null?ev.clientX:innerWidth-40,y=ev&&ev.clientY!=null?ev.clientY:30,h=document.documentElement;
  if(document.startViewTransition){var r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));var t=document.startViewTransition(function(){_st11(m)});t.ready.then(function(){h.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:850,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){})}
  else{h.classList.add('thx');_st11(m);setTimeout(function(){h.classList.remove('thx')},900)}};
+/* P11 close glass sidebar when a full-page overlay (payment/recent) opens */
+setInterval(function(){try{var g=document.getElementById('gls');if(g&&g.classList.contains('on')&&r11On()&&document.getElementById('spg'))glsClose()}catch(e){}},300);
 /* P11 first paint: wrappers are installed after the first render, so redo it now (no old UI flash on refresh) */
 try{if(r10On()){render()}}catch(e){}
 </script>
@@ -2789,7 +2795,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=11;window.APP_BUILD=10;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=11;window.APP_BUILD=11;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const W=960,H=540,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrSave(){QS.hbi=['hb0','hb1','hb2'].filter(k=>BNI[k]);QS.hbd=!!BNI.hbd;QS.hbw=!!BNI.hbw;try{localStorage.setItem('qr_bni',JSON.stringify(BNI));localStorage.setItem('qr_set',JSON.stringify(QS))}catch(e){}draw();try{window.qrPub(true)}catch(e){}}
