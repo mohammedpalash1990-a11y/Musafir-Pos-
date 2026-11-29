@@ -553,6 +553,40 @@ html.ndin .ndtabs>button{animation:ndFade2 .4s 1.15s both}html.ndin .ndtabs .mid
 @keyframes ndFade2{from{opacity:0}to{opacity:1}}
 html.nd2 .v2h:has(.ndart) .ndsl{padding-right:42%}
 .ndsz{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:2px 0 6px}.ndszb{border:1.5px solid var(--ln,#e6dece);background:var(--card,#fff);color:inherit;border-radius:16px;padding:10px 8px;font:inherit;display:grid;gap:2px;justify-items:center;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}.ndszb b{font-size:15px}.ndszb em{font-style:normal;font-size:12.5px;color:var(--mu,#7c7566);font-weight:700}.ndszb.on{border-color:var(--ac,#14543b);background:color-mix(in srgb,var(--ac,#14543b) 12%,var(--card,#fff));transform:scale(1.03)}.ndszb:disabled{opacity:.4}
+/* nd3: clean white, photo-first (reference-video style) — release 11 shops only */
+@keyframes ndPg{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes ndFloat{0%{opacity:0;transform:translateY(-46px) rotate(-14deg) scale(.7)}60%{opacity:1;transform:translateY(6px) rotate(3deg) scale(1.04)}100%{opacity:1;transform:none}}
+html.nd3[data-theme=light],html.nd3[data-theme=light][data-nds]{--bg:#fff;--card:#fff;--ln:#eceeed;--mu:#868c90;--ink:#14181a}
+html.nd3[data-theme=light] body{background:#fff}
+html.nd3 .ndp{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible}
+html.nd3 .ndp.sel,html.nd3 .ndp:has(.ndctl.sel){box-shadow:none!important}
+html.nd3 .ndim{aspect-ratio:1/1.04;border-radius:28px;background:#f3f4f2;box-shadow:0 20px 30px -22px #0008}
+html.nd3 .ndb{padding:10px 4px 0}
+html.nd3 .ndb b{font-weight:700;font-size:14.5px}
+html.nd3 .ndb .pr{font-size:16px}
+html.nd3 .ndadd{background:var(--ink)!important;color:#fff!important;box-shadow:0 10px 16px -8px #0007!important;width:34px;height:34px;font-size:20px}
+html.nd3 .ndcat span{width:68px;height:68px;border-radius:50%;background:#fff;border:0;box-shadow:0 10px 20px -12px #0008,0 0 0 1px #eceeed}
+html.nd3 .ndcat.on span{box-shadow:0 0 0 2.5px var(--ac),0 10px 20px -12px #0008}
+html.nd3 .ndcat em{font-weight:700}
+html.nd3 .ndtabs{background:#10171a!important;box-shadow:0 20px 34px -14px #000b!important;backdrop-filter:none!important}
+html.nd3 .ndtabs>button{color:#97a3a1!important}html.nd3 .ndtabs>button.on{color:#fff!important}
+html.nd3 .ndtabs .mid>i{border-color:#10171a}
+html.nd3 .ndov{background:#fff;align-items:stretch;backdrop-filter:none}
+html.nd3 .ndcard{max-width:none;max-height:none;height:100%;border-radius:0;background:#fff;animation:ndPg .45s cubic-bezier(.2,.9,.3,1) both}
+html.nd3 .ndhim{aspect-ratio:1/.9;background:#fff;margin:34px 24px 0;overflow:visible}
+html.nd3 .ndhim img{object-fit:contain;filter:drop-shadow(0 28px 20px #0005);animation:ndFloat .95s .12s both cubic-bezier(.2,1.1,.3,1.2)}
+html.nd3 .ndbody h2{font-family:inherit;text-transform:none;font-size:25px;letter-spacing:-.3px}
+html.nd3 .ndpr{font-family:inherit;font-size:20px}
+html.nd3 .ndbody>*{animation:ndUp2 .5s both}html.nd3 .ndbody>*:nth-child(2){animation-delay:.12s}html.nd3 .ndbody>*:nth-child(3){animation-delay:.2s}html.nd3 .ndbody>*:nth-child(n+4){animation-delay:.28s}
+html.nd3 .ndft{background:#fff;border-top:0;box-shadow:0 -14px 24px -18px #0004}
+html.nd3 .ndgo{background:var(--ink);color:#fff;border-radius:20px;box-shadow:0 14px 24px -12px #0009}
+html.nd3 .ndq{background:#f3f4f2}
+html.nd3 .ndsz{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:8px 0 10px}
+html.nd3 .ndszb{flex:1;max-width:120px;background:#fff;border:1px solid #e8eae9;border-radius:18px;padding:12px 6px 10px;position:relative}
+html.nd3 .ndszb:before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #c9cecd;margin-bottom:4px}
+html.nd3 .ndszb.on{border:1.5px solid var(--ac);box-shadow:0 16px 26px -14px #0006;transform:translateY(-6px) scale(1.06)}
+html.nd3 .ndszb.on:before{border-color:var(--ac);background:radial-gradient(var(--ac) 45%,transparent 50%)}
+html.nd3 .ndszb.on b{font-size:16px}html.nd3 .ndszb.on em{font-size:15px;color:var(--ink);font-weight:800}
 /* QR login split + banner slider (nd2) */
 @keyframes ndLgL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes ndLgR{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -781,7 +815,7 @@ function accOpen(){if($('#lgsb'))return;const L=LG(),cur=(C&&C.cur)||'৳',h=his
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#acc');if(a){e.preventDefault();e.stopPropagation();(ACC||hist().length)?accOpen():lgOpen()}},true);
 function instToast(){try{if(KM||oid||$('#lgx')||sessionStorage.getItem('qo_it')||matchMedia('(display-mode:standalone)').matches||navigator.standalone||!(C&&C.name))return;sessionStorage.setItem('qo_it','1');const en=lang==='en',d=document.createElement('div');d.className='it-t';d.innerHTML=`<b>📲 ${en?'Add to Home Screen':'হোম স্ক্রিনে যোগ করুন'}</b><span>${esc(C.name)} ${en?'will open like an app: menu, orders and live order status':'অ্যাপের মতো খুলবে: মেনু, অর্ডার ও অর্ডারের অবস্থা'}</span><small>${en?'Browser ⋮ menu → Add to Home screen':'ব্রাউজারের ⋮ মেনু → Add to Home screen'}</small>`;document.body.appendChild(d);setTimeout(()=>d.classList.add('x'),2600);setTimeout(()=>d.remove(),3300)}catch(e){}}
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('bimg')){var d=document.createElement('div');d.innerHTML=BARISTA;t.replaceWith(d.firstChild)}},true);
-function hdr(){try{document.documentElement.classList.toggle('nd',ND());document.documentElement.classList.toggle('nd2',ND2());document.documentElement.classList.toggle('r6',R6());document.documentElement.classList.toggle('r9',R9());document.documentElement.dataset.nds=ndSty()}catch(e){}try{document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>l.href=LGO())}catch(e){}const cur=bi?'bi':lang;$('#app').innerHTML=`<header>${R6()?hLogo():`<img src="${LGO()}" alt="" style="object-fit:contain">`}<div class="hn"><b>${esc(C.name||T2('মেনু','Menu'))}</b>${(()=>{const g=C.sa?[Q.tag,Q.te].filter(Boolean).join(' / '):(lang==='en'?(Q.te||Q.tag):(Q.tag||Q.te));return g?`<small class="hs">${esc(g)}</small>`:''})()}${tbl?`<span class="chip">${t('table')}${esc(tbl)}</span>`:''}</div>
+function hdr(){try{document.documentElement.classList.toggle('nd',ND());document.documentElement.classList.toggle('nd2',ND2());document.documentElement.classList.toggle('nd3',!!(ND2()&&Q&&+Q.rel>=11));document.documentElement.classList.toggle('r6',R6());document.documentElement.classList.toggle('r9',R9());document.documentElement.dataset.nds=ndSty()}catch(e){}try{document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>l.href=LGO())}catch(e){}const cur=bi?'bi':lang;$('#app').innerHTML=`<header>${R6()?hLogo():`<img src="${LGO()}" alt="" style="object-fit:contain">`}<div class="hn"><b>${esc(C.name||T2('মেনু','Menu'))}</b>${(()=>{const g=C.sa?[Q.tag,Q.te].filter(Boolean).join(' / '):(lang==='en'?(Q.te||Q.tag):(Q.tag||Q.te));return g?`<small class="hs">${esc(g)}</small>`:''})()}${tbl?`<span class="chip">${t('table')}${esc(tbl)}</span>`:''}</div>
  <div class="hb">${C.sa?'':[['bn','বাং'],['en','EN']].map(x=>`<button data-lang="${x[0]}" class="${cur===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>${acctBtn()}${ND()?ndHdrBtns():''}</header>
  <div id="ib"><div class="zp"><button data-sz="-1" aria-label="${t('sizeS')}" ${si<=0?'disabled':''}>A−</button><button data-sz="1" aria-label="${t('sizeL')}" ${si>=SZ.length-1?'disabled':''}>A+</button></div><button class="sun" id="th" aria-label="theme">${SUN}</button><div class="clk"><b id="ck"></b><span id="cdt"></span></div></div><div class="w" id="bd"></div>`;clk();try{lgCheck()}catch(e){}setTimeout(instToast,1600)}
 const qrBanner=()=>`<div class="qrb"><span>📲 ${T2('QR অর্ডার','QR Orders')}</span><span class="qs">${tbl?esc(t('table')+tbl):HM?T2('পিকআপ / ডেলিভারি','Pickup / Delivery'):Q.open===false?T2('বন্ধ','Closed'):T2('অর্ডার দিন','Order here')}</span></div>`;
