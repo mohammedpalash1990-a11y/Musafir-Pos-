@@ -533,6 +533,25 @@ html.nd2 .v2h .ndsl.on .ndrowb{animation:ndTag .6s .5s both cubic-bezier(.2,1.5,
 html.nd2 .v2h .ndart{animation:ndArt .95s .1s both cubic-bezier(.2,1.1,.3,1.2),ndBob 3.8s 1.2s ease-in-out infinite;object-fit:contain;background:none;border:0;box-shadow:none;filter:drop-shadow(0 14px 12px #0006)}
 html.nd2 .v2h .ndart.ndcu:not([src]){visibility:hidden}
 @media(prefers-reduced-motion:reduce){html.nd2 .v2h::after,html.nd2 .v2h .ndart{animation:none!important}}
+/* page-load staged reveal (like the reference video) — nd2 only, once per load */
+@keyframes ndPp2{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes ndGrow{from{opacity:0;transform:scaleX(.55)}to{opacity:1;transform:none}}
+@keyframes ndPop3{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes ndRise{0%{opacity:0;transform:translateY(46px)}60%{opacity:1;transform:translateY(-7px)}100%{opacity:1;transform:none}}
+@keyframes ndTabs{0%{opacity:0;transform:translateX(-50%) translateY(46px);clip-path:inset(0 50% 0 50% round 30px)}38%{opacity:1;transform:translateX(-50%);clip-path:inset(0 40% 0 40% round 30px)}100%{opacity:1;transform:translateX(-50%);clip-path:inset(0 0 0 0 round 30px)}}
+html.ndin #app>header{animation:ndUp2 .5s both}
+html.ndin .gr6 h1{animation:ndClip .6s .1s both cubic-bezier(.2,.8,.3,1)}
+html.ndin .gr6 p{animation:ndUp2 .5s .28s both}
+html.ndin #ndhero{animation:ndPp2 .75s .35s both cubic-bezier(.2,1.3,.4,1)}
+html.ndin .nds{animation:ndGrow .6s .6s both cubic-bezier(.2,.9,.3,1)}
+html.ndin .ndcat{animation:ndPop3 .5s both cubic-bezier(.2,1.7,.4,1);animation-delay:.8s}
+html.ndin .ndcat:nth-child(2){animation-delay:.88s}html.ndin .ndcat:nth-child(3){animation-delay:.96s}html.ndin .ndcat:nth-child(4){animation-delay:1.04s}html.ndin .ndcat:nth-child(5){animation-delay:1.12s}html.ndin .ndcat:nth-child(n+6){animation-delay:1.2s}
+html.ndin .v2sec,html.ndin .ndsec>h3{animation:ndUp2 .45s 1.05s both}
+html.ndin #gr .ndp.drop,html.ndin .nbr.drop{animation:ndRise .75s calc(1.2s + var(--k,0)*110ms) both cubic-bezier(.2,1.2,.3,1)}
+html.ndin .ndtabs{animation:ndTabs .85s .45s both cubic-bezier(.2,1,.3,1.05)}
+html.ndin .ndtabs>button{animation:ndFade2 .4s 1.15s both}html.ndin .ndtabs .mid{animation:ndPop3 .5s 1s both cubic-bezier(.2,1.7,.4,1)}
+@keyframes ndFade2{from{opacity:0}to{opacity:1}}
+html.nd2 .v2h:has(.ndart) .ndsl{padding-right:42%}
 /* QR login split + banner slider (nd2) */
 @keyframes ndLgL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes ndLgR{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -1091,4 +1110,6 @@ if(key&&key!==last){last=key;var m=Math.min(els.length,14);for(var i=0;i<els.len
 var go=document.getElementById('go'),n=(go&&go.textContent.match(/\d+/)||[0])[0]*1;if(n>cn&&go){go.classList.remove('bump');void go.offsetWidth;go.classList.add('bump')}cn=n}catch(e){}}
 new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
 
-})();</script></body></html>
+})();</script><script>/* QR load reveal */
+(function(){var done=0;function go(){if(done)return;var h=document.documentElement;if(!h.classList.contains('nd2'))return;if(!document.getElementById('ndtabs')&&!document.getElementById('ndhero'))return;done=1;try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}h.classList.add('ndin');setTimeout(function(){h.classList.remove('ndin')},3600)}
+new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})();</script></body></html>
