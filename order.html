@@ -510,52 +510,51 @@ html.r9 header{min-height:72px;flex-wrap:nowrap}
 html.r9 header .hlg{flex:none}html.r9 header>img.hlg{height:40px!important;max-width:60px}html.r9 header>.hlg.mk{width:40px;height:40px;justify-content:center}html.r9 .hlg.mk svg{height:32px}
 html.r9 .hn{min-width:0}html.r9 .hn b,html.r9 .hn .hs{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}html.r9 .hn b{font-size:18px!important;line-height:1.25!important}
 /* drop motion (nd2 only) */
-@keyframes ndDrop{0%{opacity:0;transform:translateY(-46px) scale(.96)}55%{opacity:1;transform:translateY(7px) scale(1.01)}78%{transform:translateY(-3px)}100%{opacity:1;transform:none}}
-@keyframes ndBump{0%{transform:scale(1)}35%{transform:scale(1.14)}65%{transform:scale(.96)}100%{transform:scale(1)}}
-html.nd2 .ndp.drop{animation:ndDrop .62s cubic-bezier(.22,.9,.3,1) both;animation-delay:calc(var(--k,0)*55ms)}
-html.nd2 .nbr.drop,html.nd2 .ndsl.drop{animation:ndDrop .6s cubic-bezier(.22,.9,.3,1) both;animation-delay:calc(var(--k,0)*55ms)}
+@keyframes ndDrop{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes ndBump{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+html.nd2 .ndp.drop{animation:ndDrop .42s cubic-bezier(.22,.9,.3,1) both;animation-delay:calc(var(--k,0)*40ms)}
+html.nd2 .nbr.drop,html.nd2 .ndsl.drop{animation:ndDrop .6s cubic-bezier(.22,.9,.3,1) both;animation-delay:calc(var(--k,0)*40ms)}
 html.nd2 #go.bump{animation:ndBump .42s cubic-bezier(.3,1.4,.4,1)}
 @media(prefers-reduced-motion:reduce){html.nd2 .ndp.drop,html.nd2 .nbr.drop,html.nd2 #go.bump{animation:none!important}}
 .pft{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.pft button{border:1px solid var(--line,#e6dece);background:var(--card2,rgba(255,255,255,.06));color:inherit;border-radius:16px;padding:12px 6px;font:inherit;display:grid;gap:3px;justify-items:center;cursor:pointer}.pft b{font-size:20px;line-height:1.1}.pft span{font-size:11.5px;color:var(--mu,#8fb0b3);font-weight:700}
 /* hero motion graphics (nd2) */
 @keyframes ndRays{to{transform:rotate(360deg)}}
-@keyframes ndTag{0%{opacity:0;transform:scale(.3) rotate(-10deg)}70%{opacity:1;transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes ndTag{0%{opacity:0;transform:translateY(10px) scale(.94)}100%{opacity:1;transform:none}}
 @keyframes ndClip{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 @keyframes ndUp2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes ndArt{0%{opacity:0;transform:translate(60%,30%) rotate(40deg) scale(.4)}60%{opacity:1}100%{opacity:1;transform:rotate(4deg) scale(1)}}
-@keyframes ndBob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes ndArt{0%{opacity:0;transform:translateY(22px) rotate(4deg) scale(.92)}100%{opacity:1;transform:rotate(4deg) scale(1)}}
 html.nd2 .v2h{isolation:isolate}
-html.nd2 .v2h::after{content:"";position:absolute;right:-28%;top:50%;width:90%;aspect-ratio:1;margin-top:-45%;background:repeating-conic-gradient(from 0deg,#fff0 0 11deg,#ffffff14 11deg 22deg);border-radius:50%;animation:ndRays 46s linear infinite;pointer-events:none;z-index:-1}
-html.nd2 .v2h .ndsl.on .ndtg{animation:ndTag .55s .05s both cubic-bezier(.2,1.5,.4,1)}
+html.nd2 .v2h::after{content:"";position:absolute;right:-28%;top:50%;width:90%;aspect-ratio:1;margin-top:-45%;background:repeating-conic-gradient(from 0deg,#fff0 0 11deg,#ffffff14 11deg 22deg);border-radius:50%;pointer-events:none;z-index:-1}
+html.nd2 .v2h .ndsl.on .ndtg{animation:ndTag .55s .05s both cubic-bezier(.22,.8,.3,1)}
 html.nd2 .v2h .ndsl.on h2{animation:ndClip .6s .15s both cubic-bezier(.2,.8,.3,1)}
 html.nd2 .v2h .ndsl.on p{animation:ndUp2 .5s .35s both}
-html.nd2 .v2h .ndsl.on .ndrowb{animation:ndTag .6s .5s both cubic-bezier(.2,1.5,.4,1)}
-html.nd2 .v2h .ndart{animation:ndArt .95s .1s both cubic-bezier(.2,1.1,.3,1.2),ndBob 3.8s 1.2s ease-in-out infinite;object-fit:contain;background:none;border:0;box-shadow:none;filter:drop-shadow(0 14px 12px #0006)}
+html.nd2 .v2h .ndsl.on .ndrowb{animation:ndTag .6s .5s both cubic-bezier(.22,.8,.3,1)}
+html.nd2 .v2h .ndart{animation:ndArt .95s .1s both cubic-bezier(.22,.8,.3,1);object-fit:contain;background:none;border:0;box-shadow:none;filter:drop-shadow(0 14px 12px #0006)}
 html.nd2 .v2h .ndart.ndcu:not([src]){visibility:hidden}
 @media(prefers-reduced-motion:reduce){html.nd2 .v2h::after,html.nd2 .v2h .ndart{animation:none!important}}
 /* page-load staged reveal (like the reference video) — nd2 only, once per load */
-@keyframes ndPp2{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes ndPp2{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
 @keyframes ndGrow{from{opacity:0;transform:scaleX(.55)}to{opacity:1;transform:none}}
-@keyframes ndPop3{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
-@keyframes ndRise{0%{opacity:0;transform:translateY(46px)}60%{opacity:1;transform:translateY(-7px)}100%{opacity:1;transform:none}}
+@keyframes ndPop3{0%{opacity:0;transform:scale(.86) translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes ndRise{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:none}}
 @keyframes ndTabs{0%{opacity:0;transform:translateX(-50%) translateY(46px);clip-path:inset(0 50% 0 50% round 30px)}38%{opacity:1;transform:translateX(-50%);clip-path:inset(0 40% 0 40% round 30px)}100%{opacity:1;transform:translateX(-50%);clip-path:inset(0 0 0 0 round 30px)}}
 html.ndin #app>header{animation:ndUp2 .5s both}
 html.ndin .gr6 h1{animation:ndClip .6s .1s both cubic-bezier(.2,.8,.3,1)}
 html.ndin .gr6 p{animation:ndUp2 .5s .28s both}
-html.ndin #ndhero{animation:ndPp2 .75s .35s both cubic-bezier(.2,1.3,.4,1)}
+html.ndin #ndhero{animation:ndPp2 .75s .35s both cubic-bezier(.22,.8,.3,1)}
 html.ndin .nds{animation:ndGrow .6s .6s both cubic-bezier(.2,.9,.3,1)}
-html.ndin .ndcat{animation:ndPop3 .5s both cubic-bezier(.2,1.7,.4,1);animation-delay:.8s}
+html.ndin .ndcat{animation:ndPop3 .5s both cubic-bezier(.22,.8,.3,1);animation-delay:.8s}
 html.ndin .ndcat:nth-child(2){animation-delay:.88s}html.ndin .ndcat:nth-child(3){animation-delay:.96s}html.ndin .ndcat:nth-child(4){animation-delay:1.04s}html.ndin .ndcat:nth-child(5){animation-delay:1.12s}html.ndin .ndcat:nth-child(n+6){animation-delay:1.2s}
 html.ndin .v2sec,html.ndin .ndsec>h3{animation:ndUp2 .45s 1.05s both}
-html.ndin #gr .ndp.drop,html.ndin .nbr.drop{animation:ndRise .75s calc(1.2s + var(--k,0)*110ms) both cubic-bezier(.2,1.2,.3,1)}
+html.ndin #gr .ndp.drop,html.ndin .nbr.drop{animation:ndRise .75s calc(1.2s + var(--k,0)*110ms) both cubic-bezier(.22,.8,.3,1)}
 html.ndin .ndtabs{animation:ndTabs .85s .45s both cubic-bezier(.2,1,.3,1.05)}
-html.ndin .ndtabs>button{animation:ndFade2 .4s 1.15s both}html.ndin .ndtabs .mid{animation:ndPop3 .5s 1s both cubic-bezier(.2,1.7,.4,1)}
+html.ndin .ndtabs>button{animation:ndFade2 .4s 1.15s both}html.ndin .ndtabs .mid{animation:ndPop3 .5s 1s both cubic-bezier(.22,.8,.3,1)}
 @keyframes ndFade2{from{opacity:0}to{opacity:1}}
 html.nd2 .v2h:has(.ndart) .ndsl{padding-right:42%}
 .ndsz{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:2px 0 6px}.ndszb{border:1.5px solid var(--ln,#e6dece);background:var(--card,#fff);color:inherit;border-radius:16px;padding:10px 8px;font:inherit;display:grid;gap:2px;justify-items:center;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}.ndszb b{font-size:15px}.ndszb em{font-style:normal;font-size:12.5px;color:var(--mu,#7c7566);font-weight:700}.ndszb.on{border-color:var(--ac,#14543b);background:color-mix(in srgb,var(--ac,#14543b) 12%,var(--card,#fff));transform:scale(1.03)}.ndszb:disabled{opacity:.4}
 /* nd3: clean white, photo-first (reference-video style) — release 11 shops only */
 @keyframes ndPg{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes ndFloat{0%{opacity:0;transform:translateY(-46px) rotate(-14deg) scale(.7)}60%{opacity:1;transform:translateY(6px) rotate(3deg) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes ndFloat{0%{opacity:0;transform:translateY(-22px) scale(.92)}100%{opacity:1;transform:none}}
 html.nd3[data-theme=light],html.nd3[data-theme=light][data-nds]{--bg:#fff;--card:#fff;--ln:#eceeed;--mu:#868c90;--ink:#14181a}
 html.nd3[data-theme=light] body{background:#fff}
 html.nd3 .ndp{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible}
@@ -574,7 +573,7 @@ html.nd3 .ndtabs .mid>i{border-color:#10171a}
 html.nd3 .ndov{background:#fff;align-items:stretch;backdrop-filter:none}
 html.nd3 .ndcard{max-width:none;max-height:none;height:100%;border-radius:0;background:#fff;animation:ndPg .45s cubic-bezier(.2,.9,.3,1) both}
 html.nd3 .ndhim{aspect-ratio:1/.9;background:#fff;margin:34px 24px 0;overflow:visible}
-html.nd3 .ndhim img{object-fit:contain;filter:drop-shadow(0 28px 20px #0005);animation:ndFloat .95s .12s both cubic-bezier(.2,1.1,.3,1.2)}
+html.nd3 .ndhim img{object-fit:contain;filter:drop-shadow(0 28px 20px #0005);animation:ndFloat .95s .12s both cubic-bezier(.22,.8,.3,1)}
 html.nd3 .ndbody h2{font-family:inherit;text-transform:none;font-size:25px;letter-spacing:-.3px}
 html.nd3 .ndpr{font-family:inherit;font-size:20px}
 html.nd3 .ndbody>*{animation:ndUp2 .5s both}html.nd3 .ndbody>*:nth-child(2){animation-delay:.12s}html.nd3 .ndbody>*:nth-child(3){animation-delay:.2s}html.nd3 .ndbody>*:nth-child(n+4){animation-delay:.28s}
@@ -896,7 +895,7 @@ const ND_ICO=[[/coffee|কফি|قهوة|latte|espresso|cappuc|mocha|americano/
 const ndIco=c=>{const u=(Q.ci||{})[c];if(u)return u;if(ND2())return ND2I(c);for(const r of ND_ICO)if(r[0].test(c||''))return r[1];return '🍽️'};
 const ndSty=()=>({coffee:1,fast:1,pizza:1,food:1})[Q.nds]?Q.nds:'coffee';
 const ND_ART={fast:'🍔',pizza:'🍕',food:'🍝'};
-const ndX=()=>items.filter(i=>i.x);const ndIt=()=>{const l=items.filter(i=>!i.x);if(!ND2())return l;const g={};l.forEach(i=>{if(i.g&&i.z)(g[i.g]=g[i.g]||[]).push(i)});const out=[],seen={};l.forEach(i=>{const k=i.g&&i.z&&g[i.g].length>1?i.g:null;if(!k){out.push(i);return}if(seen[k])return;seen[k]=1;const ms=g[k].slice().sort((a,b)=>+a.p-+b.p),im=ms.find(x=>x.h)||ms[0],all0=ms.every(x=>soldOut(x));out.push(Object.assign({},im,{n:k,e:k,p:ms[0].p,s:all0?0:'',vg:ms.map(x=>({id:x.id,z:x.z,p:x.p,s:x.s}))}))});return out};
+const ndX=()=>items.filter(i=>i.x);const ndIt=()=>{const l=items.filter(i=>!i.x);if(!ND2())return l;const g={};l.forEach(i=>{if(i.g&&i.z)(g[i.g]=g[i.g]||[]).push(i)});const out=[],seen={};l.forEach(i=>{const k=i.g&&i.z&&g[i.g].length>1?i.g:null;if(!k){out.push(i);return}if(seen[k])return;seen[k]=1;const ms=g[k].slice().sort((a,b)=>+a.p-+b.p),im=ms.find(x=>x.h)||ms[0],all0=ms.every(x=>soldOut(x));out.push(Object.assign({},im,{n:ms[0].n,e:ms[0].e,p:ms[0].p,s:all0?0:'',vg:ms.map(x=>({id:x.id,z:x.z,p:x.p,s:x.s}))}))});return out};
 const ndTx=(b,e)=>lang==='en'?(e||b):(b||e);
 function ndSlides(){const w=wt(),cn=esc(C.name||'');const L=[];
  const cu=Array.isArray(Q.bn)?Q.bn.filter(b=>b&&(b.t||b.te)):[];
