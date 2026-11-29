@@ -509,6 +509,14 @@ html.r6 header>.hlg.mk{display:flex;align-items:center;flex:none;padding-right:2
 html.r9 header{min-height:72px;flex-wrap:nowrap}
 html.r9 header .hlg{flex:none}html.r9 header>img.hlg{height:40px!important;max-width:60px}html.r9 header>.hlg.mk{width:40px;height:40px;justify-content:center}html.r9 .hlg.mk svg{height:32px}
 html.r9 .hn{min-width:0}html.r9 .hn b,html.r9 .hn .hs{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}html.r9 .hn b{font-size:18px!important;line-height:1.25!important}
+/* drop motion (nd2 only) */
+@keyframes ndDrop{0%{opacity:0;transform:translateY(-46px) scale(.96)}55%{opacity:1;transform:translateY(7px) scale(1.01)}78%{transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes ndBump{0%{transform:scale(1)}35%{transform:scale(1.14)}65%{transform:scale(.96)}100%{transform:scale(1)}}
+html.nd2 .ndp.drop{animation:ndDrop .62s cubic-bezier(.22,.9,.3,1) both;animation-delay:calc(var(--k,0)*55ms)}
+html.nd2 .nbr.drop,html.nd2 .ndsl.drop{animation:ndDrop .6s cubic-bezier(.22,.9,.3,1) both;animation-delay:calc(var(--k,0)*55ms)}
+html.nd2 #go.bump{animation:ndBump .42s cubic-bezier(.3,1.4,.4,1)}
+.ndfly{position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;background:var(--ac,#14543b);box-shadow:0 4px 12px #0003;pointer-events:none;transition:transform .6s cubic-bezier(.5,-.2,.6,1),opacity .6s}
+@media(prefers-reduced-motion:reduce){html.nd2 .ndp.drop,html.nd2 .nbr.drop,html.nd2 #go.bump{animation:none!important}}
 </style><link rel="apple-touch-icon" href="logo-192.png"></head><body><div id="app"></div><canvas id="cfx"></canvas><div id="bar"></div><div id="ovl"></div>
 <script type="module">
 let FS=null,db=null;
@@ -1032,4 +1040,12 @@ const regSW=()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.se
  const B='https://www.gstatic.com/firebasejs/10.12.2/';['firebase-app.js','firebase-firestore.js','firebase-component.js','firebase-logger.js','firebase-util.js'].forEach(f=>fetch(B+f).catch(()=>{}));
  ['logo-192.png'].forEach(f=>fetch(f).catch(()=>{}))}).catch(()=>{})};
 if('serviceWorker' in navigator){document.readyState==='complete'?regSW():addEventListener('load',regSW)}
-</script></body></html>
+</script><script>/* QR drop motion */
+(function(){var last='',cn=0,raf=0;
+function run(){raf=0;try{if(!document.documentElement.classList.contains('nd2'))return;
+var g=document.getElementById('gr');if(g){var els=g.querySelectorAll('.ndp,.nbr,.ndsl');var key=Array.prototype.map.call(g.querySelectorAll('[data-i]'),function(e){return e.getAttribute('data-i')}).join(',');
+if(key&&key!==last){last=key;var m=Math.min(els.length,14);for(var i=0;i<els.length;i++){var e=els[i];if(e.classList.contains('drop'))continue;e.style.setProperty('--k',Math.min(i,12));e.classList.add('drop');(function(x){setTimeout(function(){x.classList.remove('drop')},1500)})(e)}}else if(!key)last=''}
+var go=document.getElementById('go'),n=(go&&go.textContent.match(/\d+/)||[0])[0]*1;if(n>cn&&go){go.classList.remove('bump');void go.offsetWidth;go.classList.add('bump')}cn=n}catch(e){}}
+new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',function(ev){try{if(!document.documentElement.classList.contains('nd2'))return;var b=ev.target.closest&&ev.target.closest('[data-nd="add"],[data-nd="qp"]');if(!b)return;var go=document.getElementById('go');if(!go)return;var r=b.getBoundingClientRect(),t=go.getBoundingClientRect(),d=document.createElement('div');d.className='ndfly';d.style.left=(r.left+r.width/2-11)+'px';d.style.top=(r.top+r.height/2-11)+'px';document.body.appendChild(d);requestAnimationFrame(function(){d.style.transform='translate('+(t.left+t.width/2-r.left-r.width/2)+'px,'+(t.top+t.height/2-r.top-r.height/2)+'px) scale(.4)';d.style.opacity='.2'});setTimeout(function(){d.remove()},650)}catch(e){}},true);
+})();</script></body></html>
