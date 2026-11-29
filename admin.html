@@ -271,6 +271,39 @@ html.arail{--sw:84px}
 @keyframes adSide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media(min-width:821px){html.arail .side .nl{opacity:0;width:0;pointer-events:none}html.arail .side .sfold{transform:rotate(180deg);margin:0 auto 8px}html.arail .side .nav{padding-left:20px}html.arail .side .sdp{left:6px;right:6px}}
 @media(max-width:820px){.side .sfold{display:none}}
+
+/* P11 parity with POS: sidebar + motion */
+.side .shead{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;margin:0 6px 4px}
+.side .sav{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;flex:none}
+.side .sid{min-width:0;flex:1}.side .sid b{display:block;color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side .sid small{display:block;color:#ffffffb0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .shead .sfold{margin:0;flex:none}
+.side .nav{padding:10px 12px;margin:2px 6px;width:calc(100% - 12px);font-size:14.5px;font-weight:600;gap:12px;border-radius:14px}
+.side .nav .i{background:none!important;border:0!important;box-shadow:none!important;width:22px;height:22px;border-radius:0;color:#fff}
+.side .nav .i svg{width:20px;height:20px}
+.side .nav.on .i,:root[data-theme="dark"] .side .nav.on .i{background:none!important;color:#fff}
+.side .nav.on,:root[data-theme="dark"] .side .nav.on{color:#fff}
+@media(min-width:821px){html.arail .side .sid,html.arail .side .shead .sfold{display:none}html.arail .side .shead{justify-content:center;padding:10px 0 12px}}
+@media(min-width:821px){html.arail .side .shead{flex-direction:column}html.arail .side .shead .sfold{display:grid;transform:rotate(180deg)}}
+@keyframes moIn{0%{opacity:0;transform:translateY(26px) scale(.965);filter:blur(7px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes dbSpring{0%{opacity:0;transform:translateY(34px) scale(.9) rotateX(14deg);filter:blur(8px)}55%{opacity:1;transform:translateY(-6px) scale(1.018) rotateX(0);filter:blur(0)}78%{transform:translateY(2px) scale(.996)}100%{opacity:1;transform:none;filter:none}}
+@keyframes dbSheen{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes dbBar{0%{transform:scaleY(0)}60%{transform:scaleY(1.1)}80%{transform:scaleY(.97)}100%{transform:scaleY(1)}}
+@keyframes dbRing{0%{opacity:0;transform:rotate(-120deg) scale(.85)}100%{opacity:1;transform:none}}
+#main.play .ovh,#main.play .ovc,#main.play .ovr .panel{animation:dbSpring .95s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*95ms);transform-origin:50% 100%}
+#main.play .ovc,#main.play .ovr .panel{overflow:hidden}
+#main.play .ovc:after,#main.play .ovr .panel:after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);animation:dbSheen 1.15s calc(.45s + var(--i,0)*95ms) ease-out backwards}
+#main.play .ovr .panel{position:relative}
+#main.play .ovbc i{animation:dbBar 1.05s calc(.5s + var(--j,0)*85ms) cubic-bezier(.22,1,.36,1) backwards}
+#main.play .ovbc:nth-child(2) i{--j:1}#main.play .ovbc:nth-child(3) i{--j:2}#main.play .ovbc:nth-child(4) i{--j:3}#main.play .ovbc:nth-child(5) i{--j:4}#main.play .ovbc:nth-child(6) i{--j:5}#main.play .ovbc:nth-child(7) i{--j:6}#main.play .ovbc:nth-child(8) i{--j:7}
+#main.play .ring{animation:dbRing 1.3s .45s cubic-bezier(.22,1,.36,1) backwards}
+#main.page-enter .panel,#main.page-enter .acc,#main.page-enter .plan,#main.page-enter .setcard,#main.page-enter .st,#main.page-enter .hrow{animation:moIn .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--motion-i,0)*70ms)}
+.ovc,.panel,.acc,.plan,.setcard,.st{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s,background .3s}
+.ovc:hover,.acc:hover,.plan:hover,.setcard:hover,.st:hover{transform:translateY(-5px) scale(1.012)!important;box-shadow:0 26px 34px -22px #0008}
+.hrow{transition:background .15s,transform .2s}.hrow:hover{transform:translateX(3px)}
+header button,.seg button,.chip,button.pri,button.sec{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .2s}
+header button:active,.seg button:active{transform:scale(.94)}
+html.thx *,html.thx *:before,html.thx *:after{transition:background-color .7s ease,color .7s ease,border-color .7s ease,fill .7s,stroke .7s,box-shadow .7s!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:9}
 </style></head><body>
 <header><button id="menu" onclick="window.sb()" aria-label="Open navigation" title="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></button><div class="mono"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(32 33) scale(.056) translate(-631 -469)"><polygon points="532,262 604,404 470,676 304,676" fill="#C4903A" stroke="#C4903A" stroke-width="16" stroke-linejoin="round"/><polygon points="720,262 958,676 500,676" fill="#0A4540" stroke="#0A4540" stroke-width="16" stroke-linejoin="round"/></g></svg></div><div class="brand"><b>Musafir POS</b><small>Admin Console</small></div><span class="sp"></span><button id="thm" onclick="window.thm(event)" aria-label="Switch light or dark theme" title="Light / dark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><span class="who" id="who"></span><button id="bt" class="gold">Sign in with Google</button></header>
 <div class="shell"><aside class="side first" id="side"></aside><main class="main" id="main"><div class="hero"><div class="mono lg"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(32 33) scale(.056) translate(-631 -469)"><polygon points="532,262 604,404 470,676 304,676" fill="#C4903A" stroke="#C4903A" stroke-width="16" stroke-linejoin="round"/><polygon points="720,262 958,676 500,676" fill="#0A4540" stroke="#0A4540" stroke-width="16" stroke-linejoin="round"/></g></svg></div><h1>Welcome back</h1><p>Sign in with the administrator account to manage shops and subscriptions.</p></div></main></div><div class="scrim" id="scrim" onclick="window.sb()"></div>
@@ -317,7 +350,7 @@ const ICONS={
  'shield-check':'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>'}
-function sideH(){const inSet=pg.startsWith('set');return '<button class="sfold" onclick="window.sFold()" aria-label="Collapse"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>'+NAV.map((n,k)=>'<button class="nav '+((n[0]=='set'?inSet&&pg=='set':pg==n[0])?'on':'')+'" style="--k:'+k+'" title="'+n[2]+'" onclick="window.go(&quot;'+n[0]+'&quot;)"><span class="i">'+icon(n[1])+'</span><span class="nl">'+n[2]+(n[0]=='feat'&&updAvail()?' <span style="background:var(--ac,#2aa58f);color:#fff;border-radius:99px;font-size:10px;font-weight:800;padding:2px 7px;margin-inline-start:6px">NEW</span>':'')+'</span></button>').join('')}
+function sideH(){const inSet=pg.startsWith('set');const em=(user&&user.email)||'',pn=(window.cfg&&cfg.brand)||'Musafir POS';return '<div class="shead"><i class="sav">'+esc((pn[0]||'M').toUpperCase())+'</i><div class="sid"><b>'+esc(pn)+'</b><small>'+esc(em)+'</small></div><button class="sfold" onclick="window.sFold()" aria-label="Collapse"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>'+NAV.map((n,k)=>'<button class="nav '+((n[0]=='set'?inSet&&pg=='set':pg==n[0])?'on':'')+'" style="--k:'+k+'" title="'+n[2]+'" onclick="window.go(&quot;'+n[0]+'&quot;)"><span class="i">'+icon(n[1])+'</span><span class="nl">'+n[2]+(n[0]=='feat'&&updAvail()?' <span style="background:var(--ac,#2aa58f);color:#fff;border-radius:99px;font-size:10px;font-weight:800;padding:2px 7px;margin-inline-start:6px">NEW</span>':'')+'</span></button>').join('')}
 window.sFold=()=>{const h=document.documentElement;h.classList.toggle('arail');try{localStorage.setItem('adm_rail',h.classList.contains('arail')?'1':'0')}catch(e){}setTimeout(sPill,520)};
 try{if(localStorage.getItem('adm_rail')=='1'&&innerWidth>820)document.documentElement.classList.add('arail')}catch(e){}
 let _pt=null,_first=true;
@@ -497,9 +530,9 @@ function ovH(){const all=rows.map(r=>({r,s:stOf(r)})),cnt=k=>all.filter(x=>x.s.k
 /* ---- theme: circle wipe from the button ---- */
 const curTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('adm_theme',t)}catch(e){}}
-window.thm=ev=>{const nx=curTheme()=='dark'?'light':'dark';if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){setTheme(nx);return}
+window.thm=ev=>{const nx=curTheme()=='dark'?'light':'dark';if(!document.startViewTransition){const h=document.documentElement;h.classList.add('thx');setTheme(nx);setTimeout(()=>h.classList.remove('thx'),900);return}
  const b=ev&&ev.currentTarget?ev.currentTarget.getBoundingClientRect():{left:innerWidth/2,top:0,width:0,height:0},x=b.left+b.width/2,y=b.top+b.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
- document.startViewTransition(()=>setTheme(nx)).ready.then(()=>{document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:560,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{})};
+ document.startViewTransition(()=>setTheme(nx)).ready.then(()=>{document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:850,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{})};
 try{const th=localStorage.getItem('adm_theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th}catch(e){}
 
 /* ---- motion: plays once when the Overview opens, never on a background refresh ---- */
@@ -510,6 +543,7 @@ function afterDraw(){const m=$('#main');m.classList.remove('play','page-enter');
  if(pg!='ov'||!window.__anim)return;window.__anim=0;
  m.querySelectorAll('.ovc,.ovr .panel,.ovh').forEach((e,i)=>e.style.setProperty('--i',i));
  void m.offsetWidth;m.classList.add('play');
+ m.querySelectorAll('.ovc b').forEach(e=>{const t=e.textContent.trim(),mm=/^([\d,]+)(\.\d+)?(%?)$/.exec(t);if(!mm)return;const to=parseFloat(t.replace(/,/g,'')),dp=mm[2]?mm[2].length-1:0,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1500),q=p>=1?1:1-Math.pow(2,-10*p),v=to*q;e.textContent=(dp?v.toFixed(dp):Math.round(v).toLocaleString('en-US'))+mm[3];if(p<1)requestAnimationFrame(f)})(t0)});
  if(!calm())m.querySelectorAll('.ovc b').forEach(b=>{const n=+b.textContent;if(!isFinite(n)||n<=0)return;const t0=performance.now(),D=800;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f);else b.textContent=n};b.textContent='0';requestAnimationFrame(f)})}
 /* first paint from the last visit, then refresh from the network */
 try{const c=JSON.parse(localStorage.getItem('adm_cache')||'null');if(c&&Array.isArray(c.rows)&&c.rows.length){rows=c.rows;cfg=c.cfg||{};FT=c.FT||{};DEPLOYED=c.dep||null}}catch(e){}

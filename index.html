@@ -593,7 +593,7 @@ html.r11 #spg .rrb button{color:var(--ink)}html.r11 #spg .rrb button.bad{color:v
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:9}
 html.thx *,html.thx *:before,html.thx *:after{transition:background-color .7s ease,color .7s ease,border-color .7s ease,fill .7s,stroke .7s,box-shadow .7s!important}
 /* P11 login: whole page, same layout in every language/device */
-html.r11 #lgn #lb{max-width:none;width:100%;padding:0;height:calc(100vh / var(--zm,1));height:calc(100dvh / var(--zm,1))}
+html.r11 #lgn #lb{max-width:none;width:100%;padding:0;height:100%}
 html.r11 #lgn .lgnHero{max-width:none;width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}
 html.r11 #lgn .lgS{height:100%;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 html.r11 #lgn .lgP{padding:clamp(24px,5vh,56px) clamp(40px,8vw,120px) clamp(24px,5vh,56px) clamp(28px,5vw,80px)}
@@ -2789,7 +2789,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=11;window.APP_BUILD=9;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=11;window.APP_BUILD=10;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const W=960,H=540,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrSave(){QS.hbi=['hb0','hb1','hb2'].filter(k=>BNI[k]);QS.hbd=!!BNI.hbd;QS.hbw=!!BNI.hbw;try{localStorage.setItem('qr_bni',JSON.stringify(BNI));localStorage.setItem('qr_set',JSON.stringify(QS))}catch(e){}draw();try{window.qrPub(true)}catch(e){}}
