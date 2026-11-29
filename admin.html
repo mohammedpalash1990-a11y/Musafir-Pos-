@@ -551,5 +551,5 @@ onAuthStateChanged(auth,u=>{user=u;$('#bt').textContent=u?'Sign out':'Sign in wi
  if(!u){$('#main').innerHTML=hero('Welcome back','Sign in with the administrator account to manage shops and subscriptions.');return}
  if((u.email||'').toLowerCase()!==ADMIN){$('#main').innerHTML=hero('Not authorised','This account ('+esc(u.email)+') cannot open the console. Sign out and use the admin account.');return}
  if(!u.emailVerified){$('#main').innerHTML=hero('Verify your email','For safety the console needs a verified email. Send the link, open it in Gmail, then come back and press “I have verified”.','<div class="act" style="justify-content:center"><button class="pri" onclick="window.sendV()">Send verification email</button><button onclick="window.chkV()">I have verified</button></div>');return}
- if(rows.length)draw();load()});
+ if(rows.length)draw();else $('#main').innerHTML='<div class="empty" style="padding:60px 16px;text-align:center">Loading accounts…</div>';load()});
 </script></body></html>
