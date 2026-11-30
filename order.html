@@ -563,22 +563,22 @@ html.nd3 .ndim{aspect-ratio:1/1.04;border-radius:28px;background:#f3f4f2;box-sha
 html.nd3 .ndb{padding:10px 4px 0}
 html.nd3 .ndb b{font-weight:700;font-size:14.5px}
 html.nd3 .ndb .pr{font-size:16px}
-html.nd3 .ndadd{background:var(--ink)!important;color:#fff!important;box-shadow:0 10px 16px -8px #0007!important;width:34px;height:34px;font-size:20px}
+html.nd3 .ndadd{background:var(--ac)!important;color:var(--acink)!important;box-shadow:0 10px 16px -8px var(--ac)!important;width:34px;height:34px;font-size:20px}
 html.nd3 .ndcat span{width:68px;height:68px;border-radius:50%;background:#fff;border:0;box-shadow:0 10px 20px -12px #0008,0 0 0 1px #eceeed}
 html.nd3 .ndcat.on span{box-shadow:0 0 0 2.5px var(--ac),0 10px 20px -12px #0008}
 html.nd3 .ndcat em{font-weight:700}
 html.nd3 .ndcat span:empty{display:none}
+@media(max-width:520px){html.nd3 .v2h .ndsl{padding:15px 15px 22px}html.nd3 .v2h .ndsl h2{font-size:clamp(20px,5.8vw,26px)}html.nd3 .ndb b{font-size:15px}html.nd3 .ndcat.ni em{padding:9px 16px}}
 .ndvs{display:block;font-size:11.5px;font-weight:700;color:var(--mu);margin-top:3px;letter-spacing:.1px}
-html.nd3 body:has(#ndsh.pn) .ndtabs,html.nd3 body:has(.lgs-bk) .ndtabs{z-index:9700}
+html.nd3.pnopen .ndtabs{z-index:9700}
 html.nd3 .ndov.pn .ndcard{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 html.nd3 .ndov.pn .ndclose{z-index:3}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
 html.nd3[data-theme=dark],html.nd3[data-theme=dark][data-nds]{--bg:#0f1416;--card:#171e21;--ln:#273034;--mu:#8e9b9f;--ink:#eef3f2}
 html.nd3[data-theme=dark] body{background:#0f1416}
 html.nd3[data-theme=dark] .ndim,html.nd3[data-theme=dark] .ndq{background:#1b2428}
-html.nd3[data-theme=dark] .ndcat span,html.nd3[data-theme=dark] .ndcat:has(span:empty) em{background:#171e21;box-shadow:0 0 0 1px #273034;border-color:#273034}
-html.nd3[data-theme=dark] .ndcat.on:has(span:empty) em{background:#eef3f2;color:#0f1416;border-color:#eef3f2}
-html.nd3[data-theme=dark] .ndadd,html.nd3[data-theme=dark] .ndgo{background:#eef3f2!important;color:#0f1416!important}
+html.nd3[data-theme=dark] .ndcat span,html.nd3[data-theme=dark] .ndcat.ni em{background:#171e21;box-shadow:0 0 0 1px #273034;border-color:#273034}
+html.nd3[data-theme=dark] .ndcat.ni.on em{background:#eef3f2;color:#0f1416;border-color:#eef3f2}
 html.nd3[data-theme=dark] .ndov,html.nd3[data-theme=dark] .ndcard,html.nd3[data-theme=dark] .ndhim,html.nd3[data-theme=dark] .ndft,html.nd3[data-theme=dark] .lgs-bk,html.nd3[data-theme=dark] .lgs,html.nd3[data-theme=dark] .lgs .pgtop{background:#0f1416}
 html.nd3[data-theme=dark] .ndszb,html.nd3[data-theme=dark] .lgs .pgtop button,html.nd3[data-theme=dark] .lgs .bt.o{background:#171e21;border-color:#273034;color:var(--ink)}
 html.nd3[data-theme=dark] .lgs .pft button,html.nd3[data-theme=dark] .lgs .lgo{background:#171e21}
@@ -602,9 +602,9 @@ html.nd3 .lgs .bt.x{background:#fff;color:#c4311f;border:1px solid #f1cfca}
 html.nd3 .ndcat span img{width:72%;height:72%;object-fit:contain;display:block}
 html.nd3 .ndib[data-nd="srch"]{display:none}
 html:not(.nd3) .ndth{display:none}
-html.nd3 .ndcat:has(span:empty){width:auto}
-html.nd3 .ndcat:has(span:empty) em{max-width:none;padding:11px 20px;border-radius:999px;background:#fff;border:1.5px solid #e4e7e5;color:var(--ink);font-size:13px}
-html.nd3 .ndcat.on:has(span:empty) em{background:var(--ink);border-color:var(--ink);color:#fff}
+html.nd3 .ndcat.ni{width:auto}
+html.nd3 .ndcat.ni em{max-width:none;padding:11px 20px;border-radius:999px;background:#fff;border:1.5px solid #e4e7e5;color:var(--ink);font-size:13px}
+html.nd3 .ndcat.ni.on em{background:var(--ink);border-color:var(--ink);color:#fff}
 html.nd3 .ndtabs{background:#10171a!important;box-shadow:0 20px 34px -14px #000b!important;backdrop-filter:none!important}
 html.nd3 .ndtabs>button{color:#97a3a1!important}html.nd3 .ndtabs>button.on{color:#fff!important}
 html.nd3 .ndtabs .mid>i{border-color:#10171a}
@@ -617,7 +617,7 @@ html.nd3 .ndbody h2{font-family:inherit;text-transform:none;font-size:25px;lette
 html.nd3 .ndpr{font-family:inherit;font-size:20px}
 html.nd3 .ndbody>*{animation:ndUp2 .5s both}html.nd3 .ndbody>*:nth-child(2){animation-delay:.12s}html.nd3 .ndbody>*:nth-child(3){animation-delay:.2s}html.nd3 .ndbody>*:nth-child(n+4){animation-delay:.28s}
 html.nd3 .ndft{background:#fff;border-top:0;box-shadow:0 -14px 24px -18px #0004}
-html.nd3 .ndgo{background:var(--ink);color:#fff;border-radius:20px;box-shadow:0 14px 24px -12px #0009}
+html.nd3 .ndgo{background:var(--ac);color:var(--acink);border-radius:20px;box-shadow:0 14px 24px -12px #0009}
 html.nd3 .ndq{background:#f3f4f2}
 html.nd3 .ndsz{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:8px 0 10px}
 html.nd3 .ndszb{flex:1;max-width:120px;background:#fff;border:1px solid #e8eae9;border-radius:18px;padding:12px 6px 10px;position:relative}
@@ -854,7 +854,7 @@ function accOpen(){if($('#lgsb'))return;const L=LG(),cur=(C&&C.cur)||'৳',h=his
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#acc');if(a){e.preventDefault();e.stopPropagation();(ACC||hist().length)?accOpen():lgOpen()}},true);
 function instToast(){try{if(KM||oid||$('#lgx')||sessionStorage.getItem('qo_it')||matchMedia('(display-mode:standalone)').matches||navigator.standalone||!(C&&C.name))return;sessionStorage.setItem('qo_it','1');const en=lang==='en',d=document.createElement('div');d.className='it-t';d.innerHTML=`<b>📲 ${en?'Add to Home Screen':'হোম স্ক্রিনে যোগ করুন'}</b><span>${esc(C.name)} ${en?'will open like an app: menu, orders and live order status':'অ্যাপের মতো খুলবে: মেনু, অর্ডার ও অর্ডারের অবস্থা'}</span><small>${en?'Browser ⋮ menu → Add to Home screen':'ব্রাউজারের ⋮ মেনু → Add to Home screen'}</small>`;document.body.appendChild(d);setTimeout(()=>d.classList.add('x'),2600);setTimeout(()=>d.remove(),3300)}catch(e){}}
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('bimg')){var d=document.createElement('div');d.innerHTML=BARISTA;t.replaceWith(d.firstChild)}},true);
-function hdr(){try{document.documentElement.classList.toggle('nd',ND());document.documentElement.classList.toggle('nd2',ND2());document.documentElement.classList.toggle('nd3',!!(ND2()&&C&&+C.rel>=11));document.documentElement.classList.toggle('r6',R6());document.documentElement.classList.toggle('r9',R9());document.documentElement.dataset.nds=ndSty()}catch(e){}try{document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>l.href=LGO())}catch(e){}const cur=bi?'bi':lang;$('#app').innerHTML=`<header>${R6()?hLogo():`<img src="${LGO()}" alt="" style="object-fit:contain">`}<div class="hn"><b>${esc(C.name||T2('মেনু','Menu'))}</b>${(()=>{const g=C.sa?[Q.tag,Q.te].filter(Boolean).join(' / '):(lang==='en'?(Q.te||Q.tag):(Q.tag||Q.te));return g?`<small class="hs">${esc(g)}</small>`:''})()}${tbl?`<span class="chip">${t('table')}${esc(tbl)}</span>`:''}</div>
+function hdr(){try{document.documentElement.classList.toggle('nd',ND());document.documentElement.classList.toggle('nd2',ND2());document.documentElement.classList.toggle('nd3',!!(ND2()&&C&&+C.rel>=11));if(document.documentElement.classList.contains('nd3'))document.documentElement.setAttribute('translate','no');document.documentElement.classList.toggle('r6',R6());document.documentElement.classList.toggle('r9',R9());document.documentElement.dataset.nds=ndSty()}catch(e){}try{document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>l.href=LGO())}catch(e){}const cur=bi?'bi':lang;$('#app').innerHTML=`<header>${R6()?hLogo():`<img src="${LGO()}" alt="" style="object-fit:contain">`}<div class="hn"><b>${esc(C.name||T2('মেনু','Menu'))}</b>${(()=>{const g=C.sa?[Q.tag,Q.te].filter(Boolean).join(' / '):(lang==='en'?(Q.te||Q.tag):(Q.tag||Q.te));return g?`<small class="hs">${esc(g)}</small>`:''})()}${tbl?`<span class="chip">${t('table')}${esc(tbl)}</span>`:''}</div>
  <div class="hb">${C.sa?'':[['bn','বাং'],['en','EN']].map(x=>`<button data-lang="${x[0]}" class="${cur===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>${acctBtn()}${ND()?ndHdrBtns():''}</header>
  <div id="ib"><div class="zp"><button data-sz="-1" aria-label="${t('sizeS')}" ${si<=0?'disabled':''}>A−</button><button data-sz="1" aria-label="${t('sizeL')}" ${si>=SZ.length-1?'disabled':''}>A+</button></div><button class="sun" id="th" aria-label="theme">${SUN}</button><div class="clk"><b id="ck"></b><span id="cdt"></span></div></div><div class="w" id="bd"></div>`;clk();try{lgCheck()}catch(e){}setTimeout(instToast,1600)}
 const qrBanner=()=>`<div class="qrb"><span>📲 ${T2('QR অর্ডার','QR Orders')}</span><span class="qs">${tbl?esc(t('table')+tbl):HM?T2('পিকআপ / ডেলিভারি','Pickup / Delivery'):Q.open===false?T2('বন্ধ','Closed'):T2('অর্ডার দিন','Order here')}</span></div>`;
@@ -948,7 +948,7 @@ function ndHero(){if(ND2())return ndHero2();const S=ndSlides(),st=ndSty();if(!S.
  return `<div class="ndhero" id="ndhero" data-s="${st}">${S.map((s,k)=>`<div class="ndsl${k?'':' on'}"><span class="ndtg">${esc(s.tag||'')}</span><h2>${esc(s.t||'')}</h2>${s.s?`<p>${esc(s.s)}</p>`:''}<button class="ndhg" data-nd="menu">${T2('অর্ডার করুন','Order now')} <i>→</i></button></div>`).join('')}${art}${S.length>1?`<div class="nddt">${S.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
 let ndT=null;function ndRot(){ndRot0();loadHB()}function ndRot0(){clearInterval(ndT);const h=$('#ndhero');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const sl=[...h.querySelectorAll('.ndsl')];if(sl.length<2)return;let k=0;ndT=setInterval(()=>{if(!document.body.contains(h)){clearInterval(ndT);return}k=(k+1)%sl.length;sl.forEach((s,i)=>s.classList.toggle('on',i==k));h.querySelectorAll('.nddt i').forEach((d,i)=>d.classList.toggle('on',i==k))},4600)}
 function ndChips(){const _h=ndChips0();return (ND2()&&_h)?`<div class="v2sec"><b>${T2('ক্যাটাগরি','Categories')}</b><button class="v2va" data-nc="">${T2('সব দেখুন','View all')}</button></div>`+_h:_h}function ndChips0(){const cs=[...new Set(ndIt().map(i=>i.c).filter(Boolean))],CB={Drinks:'পানীয়',Food:'খাবার'},cL=c=>lang==='en'?c:(CB[c]||c);if(cs.length<2)return '';
- return `<div class="ndcats" id="ndcats"><button class="ndcat${cat?'':' on'}" data-nc=""><span>${(ND2()&&C&&+C.rel>=11)?'':(ND2()?ND2_ALL:'🍽️')}</span><em>${t('all')}</em></button>${cs.map(c=>`<button class="ndcat${cat==c?' on':''}" data-nc="${esc(c)}"><span>${(ND2()&&C&&+C.rel>=11)?(/^data:image\//.test((Q.cp||{})[c]||'')?`<img src="${Q.cp[c]}" alt="">`:''):ndIco(c)}</span><em>${esc(cL(c))}</em></button>`).join('')}</div>`}
+ return `<div class="ndcats" id="ndcats"><button class="ndcat${cat?'':' on'}${(ND2()&&C&&+C.rel>=11)?' ni':''}" data-nc=""><span>${(ND2()&&C&&+C.rel>=11)?'':(ND2()?ND2_ALL:'🍽️')}</span><em>${t('all')}</em></button>${cs.map(c=>`<button class="ndcat${cat==c?' on':''}${(ND2()&&C&&+C.rel>=11&&!/^data:image\//.test((Q.cp||{})[c]||''))?' ni':''}" data-nc="${esc(c)}"><span>${(ND2()&&C&&+C.rel>=11)?(/^data:image\//.test((Q.cp||{})[c]||'')?`<img src="${Q.cp[c]}" alt="">`:''):ndIco(c)}</span><em>${esc(cL(c))}</em></button>`).join('')}</div>`}
 function list(){if(!ND())return list0();
  const cs=[...new Set(ndIt().map(i=>i.c).filter(Boolean))];
  const h=(ND2()&&!R4()?v2Orders():'')+((navigator.onLine===false)?`<div class="cd" style="margin-bottom:10px">${t('offb')}</div>`:'')+(Q.open===false?`<div class="cd" style="background:#5a2a22;margin-bottom:10px">${t('closed')}</div>`:'')+(Q.note?`<div class="cd" style="margin-bottom:10px">📢 ${esc(Q.note)}</div>`:'')+
@@ -1006,7 +1006,7 @@ function ndClose(){NDS=null;const o=$('#ndsh');if(o){o.classList.add('out');setT
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nd],[data-nc]');if(!b||!ND())return;
  if(b.dataset.nc!==undefined&&b.dataset.nd===undefined){cat=b.dataset.nc;document.querySelectorAll('.ndcat').forEach(x=>x.classList.toggle('on',x.dataset.nc===cat));grid();const c=$('#ndcats');if(c)scrollTo({top:Math.max(0,(c.getBoundingClientRect().top+scrollY)-70),behavior:'smooth'});return}
  const a=b.dataset.nd;
- if(a==='open'||a==='quick'){if(e.target.closest('.ndadd,.mn,.qc'))return;ndOpen(b.dataset.i);return}
+ if(a==='open'||a==='quick'){{const ad=e.target.closest('.ndadd');if(ad?ad.dataset.nd!=='open':e.target.closest('.mn,.qc'))return}ndOpen(b.dataset.i);return}
  if(a==='thm'){ndTheme(e);return}
  if(a==='close'){if(e.target===b||b.classList.contains('ndclose'))ndClose();return}
  if(a==='qm'){NDS.q=Math.max(1,NDS.q-1);ndSheet(true)}else if(a==='qp'){NDS.q=Math.min(20,NDS.q+1);if(NDS.it.s!==''&&NDS.it.s!=null)NDS.q=Math.min(NDS.q,NDS.it.s);ndSheet(true)}
@@ -1189,4 +1189,9 @@ new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(run)}).observe
 
 })();</script><script>/* QR load reveal */
 (function(){var done=0;function go(){if(done)return;var h=document.documentElement;if(!h.classList.contains('nd2'))return;if(!document.getElementById('ndtabs')&&!document.getElementById('ndhero'))return;done=1;try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}h.classList.add('ndin');setTimeout(function(){h.classList.remove('ndin')},3600)}
-new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})();</script></body></html>
+new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})();</script><script>
+(function(){var h=document.documentElement;function sync(){var o=!!document.querySelector('#ndsh.pn,#lgsb');h.classList.toggle('pnopen',o)}
+function ac(n){try{(n.matches&&n.matches('input')?[n]:[]).concat([].slice.call(n.querySelectorAll?n.querySelectorAll('input'):[])).forEach(function(i){if(!h.classList.contains('nd3'))return;if(i.hasAttribute('autocomplete')||/password|email|tel/.test(i.type)||i.closest('.lgs,#lgsb'))return;i.setAttribute('autocomplete','off');i.setAttribute('data-lpignore','true')})}catch(e){}}
+new MutationObserver(function(ms){sync();ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)ac(n)})})}).observe(document.body,{childList:true,subtree:true});sync();ac(document.body)})();
+</script>
+</body></html>
