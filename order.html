@@ -538,6 +538,7 @@ html.nd2 .v2h .ndart.ndcu:not([src]){visibility:hidden}
 @keyframes ndPop3{0%{opacity:0;transform:scale(.86) translateY(8px)}100%{opacity:1;transform:none}}
 @keyframes ndRise{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:none}}
 @keyframes ndTabs{0%{opacity:0;transform:translateX(-50%) translateY(46px);clip-path:inset(0 50% 0 50% round 30px)}38%{opacity:1;transform:translateX(-50%);clip-path:inset(0 40% 0 40% round 30px)}100%{opacity:1;transform:translateX(-50%);clip-path:inset(0 0 0 0 round 30px)}}
+html.nd3 #sp{z-index:9800}html.nd3 #sp h1{font-size:32px;letter-spacing:-.02em}html.nd3 #sp p{color:#fff!important;opacity:.92;font-size:15px;max-width:300px;line-height:1.5}html.nd3 #sp p:first-of-type{font-size:17px;font-weight:600}html.nd3 #sp img{width:120px;height:120px;border-radius:32px}
 html.ndin #app>header{animation:ndUp2 .5s both}
 html.ndin .gr6 h1{animation:ndClip .6s .1s both cubic-bezier(.2,.8,.3,1)}
 html.ndin .gr6 p{animation:ndUp2 .5s .28s both}
@@ -1196,7 +1197,7 @@ var go=document.getElementById('go'),n=(go&&go.textContent.match(/\d+/)||[0])[0]
 new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
 
 })();</script><script>/* QR load reveal */
-(function(){var done=0;function go(){if(done)return;var h=document.documentElement;if(!h.classList.contains('nd2'))return;if(!document.getElementById('ndtabs')&&!document.getElementById('ndhero'))return;done=1;try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}h.classList.add('ndin');setTimeout(function(){h.classList.remove('ndin')},2600)}
+(function(){var done=0;function go(){if(done)return;var h=document.documentElement;if(!h.classList.contains('nd2'))return;if(!document.getElementById('ndtabs')&&!document.getElementById('ndhero'))return;if(document.getElementById('sp')){setTimeout(go,300);return}done=1;try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}h.classList.add('ndin');setTimeout(function(){h.classList.remove('ndin')},2600)}
 new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})();</script><script>
 (function(){var h=document.documentElement;function sync(){var o=!!document.querySelector('#ndsh.pn,#lgsb');h.classList.toggle('pnopen',o)}
 function ac(n){try{(n.matches&&n.matches('input')?[n]:[]).concat([].slice.call(n.querySelectorAll?n.querySelectorAll('input'):[])).forEach(function(i){if(!h.classList.contains('nd3'))return;if(i.hasAttribute('autocomplete')||/password|email|tel/.test(i.type)||i.closest('.lgs,#lgsb'))return;i.setAttribute('autocomplete','off');i.setAttribute('data-lpignore','true')})}catch(e){}}
