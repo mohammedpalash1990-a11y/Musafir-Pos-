@@ -568,6 +568,20 @@ html.nd3 .ndcat span{width:68px;height:68px;border-radius:50%;background:#fff;bo
 html.nd3 .ndcat.on span{box-shadow:0 0 0 2.5px var(--ac),0 10px 20px -12px #0008}
 html.nd3 .ndcat em{font-weight:700}
 html.nd3 .ndcat span:empty{display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+html.nd3[data-theme=dark],html.nd3[data-theme=dark][data-nds]{--bg:#0f1416;--card:#171e21;--ln:#273034;--mu:#8e9b9f;--ink:#eef3f2}
+html.nd3[data-theme=dark] body{background:#0f1416}
+html.nd3[data-theme=dark] .ndim,html.nd3[data-theme=dark] .ndq{background:#1b2428}
+html.nd3[data-theme=dark] .ndcat span,html.nd3[data-theme=dark] .ndcat:has(span:empty) em{background:#171e21;box-shadow:0 0 0 1px #273034;border-color:#273034}
+html.nd3[data-theme=dark] .ndcat.on:has(span:empty) em{background:#eef3f2;color:#0f1416;border-color:#eef3f2}
+html.nd3[data-theme=dark] .ndadd,html.nd3[data-theme=dark] .ndgo{background:#eef3f2!important;color:#0f1416!important}
+html.nd3[data-theme=dark] .ndov,html.nd3[data-theme=dark] .ndcard,html.nd3[data-theme=dark] .ndhim,html.nd3[data-theme=dark] .ndft,html.nd3[data-theme=dark] .lgs-bk,html.nd3[data-theme=dark] .lgs,html.nd3[data-theme=dark] .lgs .pgtop{background:#0f1416}
+html.nd3[data-theme=dark] .ndszb,html.nd3[data-theme=dark] .lgs .pgtop button,html.nd3[data-theme=dark] .lgs .bt.o{background:#171e21;border-color:#273034;color:var(--ink)}
+html.nd3[data-theme=dark] .lgs .pft button,html.nd3[data-theme=dark] .lgs .lgo{background:#171e21}
+html.nd3[data-theme=dark] .lgs .bt{background:#eef3f2;color:#0f1416}
+html.nd3[data-theme=dark] .lgs .bt.x{background:#171e21;border-color:#4a2a26}
+html.nd3[data-theme=dark] .ndhim img{filter:drop-shadow(0 28px 20px #000a)}
+html.nd3[data-theme=dark] .ndtabs{background:#1d2629!important}html.nd3[data-theme=dark] .ndtabs .mid>i{border-color:#1d2629}
 html.nd3 .lgs-bk{background:#fff;align-items:stretch;z-index:9600;animation:none}
 html.nd3 .lgs{max-width:none;max-height:none;height:100%;border-radius:0;background:#fff;color:var(--ink);padding:0 18px calc(24px + env(safe-area-inset-bottom,0px));animation:ndPg .4s cubic-bezier(.22,.8,.3,1) both}
 html.nd3 .lgs .pgtop{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;gap:12px;padding:14px 0 10px;margin-bottom:6px}
@@ -583,6 +597,7 @@ html.nd3 .lgs .bt.o{background:#fff;color:var(--ink);border:1px solid #e4e7e5}
 html.nd3 .lgs .bt.x{background:#fff;color:#c4311f;border:1px solid #f1cfca}
 html.nd3 .ndcat span img{width:72%;height:72%;object-fit:contain;display:block}
 html.nd3 .ndib[data-nd="srch"]{display:none}
+html:not(.nd3) .ndth{display:none}
 html.nd3 .ndcat:has(span:empty){width:auto}
 html.nd3 .ndcat:has(span:empty) em{max-width:none;padding:11px 20px;border-radius:999px;background:#fff;border:1.5px solid #e4e7e5;color:var(--ink);font-size:13px}
 html.nd3 .ndcat.on:has(span:empty) em{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -763,6 +778,7 @@ const p2=n=>String(n).padStart(2,'0');
 function clk(){const d=new Date(),a=$('#ck'),b=$('#cdt'),s=$('#sy');if(a)a.textContent=p2(d.getHours())+':'+p2(d.getMinutes());
  if(b)b.textContent=d.toLocaleDateString(lang==='en'?'en-GB':'bn-BD',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
  if(s){const on=navigator.onLine!==false;let u='';if(C.updated){const x=new Date(C.updated);u=' · '+p2(x.getHours())+':'+p2(x.getMinutes())}s.textContent=on?'☁ '+T2('মেনু সিঙ্ক','Menu synced')+u:'📴 '+T2('অফলাইন','Offline')}}
+function ndTheme(ev){const el=document.documentElement,cur=el.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),nx=cur==='dark'?'light':'dark',x=ev&&ev.clientX!=null?ev.clientX:innerWidth-40,y=ev&&ev.clientY!=null?ev.clientY:30,set=()=>{el.setAttribute('data-theme',nx);ls('qo_theme',nx)};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),t=document.startViewTransition(set);t.ready.then(()=>{el.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:700,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{})}else set()}
 function toggleTheme(){const el=document.documentElement,cur=el.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),nx=cur==='dark'?'light':'dark';el.setAttribute('data-theme',nx);ls('qo_theme',nx)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#th'))toggleTheme()});
 setInterval(clk,20000);addEventListener('online',clk);addEventListener('offline',clk);
@@ -948,7 +964,7 @@ function ndGreet(){const n=((ACC&&ACC.n)||'').trim().split(/\s+/)[0];return `<di
 function nbRow(i){const so=soldOut(i),n=(cart[i.id]||{}).q;return `<div class="nbr${so?' off':''}" data-nd="open" data-i="${i.id}"><div class="nbi"><div class="av ndav" id="imb${i.id}" style="--h:${hue(i.e||i.n)}"><span class="ico">${ndIco(i.c)}</span></div></div><div class="nbt"><b>${esc(nmOf(i))}</b><span class="pr">${m(+i.p)}</span></div>${so?`<span class="so">${T2('স্টক শেষ','Sold out')}</span>`:`<span class="nba${n?' sel':''}" data-a="1" data-i="${i.id}" role="button" aria-label="${T2('যোগ করুন','Add')}">+</span>`}</div>`}
 function ndBest(){const l=(C.best||[]).map(id=>ndIt().find(i=>String(i.id)===String(id))).filter(Boolean).slice(0,5);if(!l.length)return '';return `<section class="ndsec nbs"><div class="v2sec"><b>${T2('সবচেয়ে বেশি বিক্রি','Best selling')}</b></div><div class="nbl">${l.map(nbRow).join('')}</div></section>`}
 function favOpen(){const l=favGet().map(id=>ndIt().find(i=>String(i.id)===id)).filter(Boolean);ndPanel(T2('ফেভারিট','Favorites'),l.length?`<div class="ndgr" id="favp">${l.map(ndCard).join('')}</div>`:`<div class="favE">${HEART7}<b>${T2('এখনো কিছু বাছেননি','Nothing saved yet')}</b><p>${T2('পছন্দের পণ্যের হার্ট চাপুন, এখানে জমা থাকবে।','Tap the heart on an item you like and it will wait here.')}</p></div>`);l.filter(i=>i.h).forEach(i=>img(i).then(()=>{const e=document.querySelector('#ndsh #im'+i.id);if(e&&imc[i.id])e.outerHTML=`<img class="av" src="${imc[i.id]}" alt="">`}).catch(()=>{}))}
-function ndHdrBtns(){return (R4()&&hasLoc()?`<a class="ndib" href="https://www.google.com/maps/search/?api=1&query=${+Q.lat},${+Q.lng}" target="_blank" rel="noopener" aria-label="Map">${ndIc('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>')}</a>`:'')+`<button class="ndib" data-nd="srch" aria-label="Search">${ndIc('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button><button class="ndib" data-nd="cart" aria-label="Cart">${ndIc(ND_CART)}<i class="ndbd" id="ndb1" hidden></i></button>`}
+function ndHdrBtns(){return (R4()&&hasLoc()?`<a class="ndib" href="https://www.google.com/maps/search/?api=1&query=${+Q.lat},${+Q.lng}" target="_blank" rel="noopener" aria-label="Map">${ndIc('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>')}</a>`:'')+`<button class="ndib" data-nd="srch" aria-label="Search">${ndIc('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button><button class="ndib ndth" data-nd="thm" aria-label="Day / night">${ndIc('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>')}</button><button class="ndib" data-nd="cart" aria-label="Cart">${ndIc(ND_CART)}<i class="ndbd" id="ndb1" hidden></i></button>`}
 /* ===== v2 extras ===== */
 function v2Mono(){const n=String((C&&C.name)||'M').trim(),ch=(n.match(/[A-Za-z0-9\u0600-\u06FF\u0980-\u09FF]/)||['M'])[0].toUpperCase();return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1f7a4a"/><text x="32" y="44" font-size="34" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">'+ch+'</text></svg>')}
 function v2Rec(id){try{let r=JSON.parse(ls('qo_recent')||'[]');r=r.filter(x=>x&&x.id!==id);r.unshift({id:id,t:Date.now()});ls('qo_recent',JSON.stringify(r.slice(0,5)))}catch(e){}}
@@ -987,6 +1003,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(b.dataset.nc!==undefined&&b.dataset.nd===undefined){cat=b.dataset.nc;document.querySelectorAll('.ndcat').forEach(x=>x.classList.toggle('on',x.dataset.nc===cat));grid();const c=$('#ndcats');if(c)scrollTo({top:Math.max(0,(c.getBoundingClientRect().top+scrollY)-70),behavior:'smooth'});return}
  const a=b.dataset.nd;
  if(a==='open'||a==='quick'){if(e.target.closest('.ndadd,.mn,.qc'))return;ndOpen(b.dataset.i);return}
+ if(a==='thm'){ndTheme(e);return}
  if(a==='close'){if(e.target===b||b.classList.contains('ndclose'))ndClose();return}
  if(a==='qm'){NDS.q=Math.max(1,NDS.q-1);ndSheet(true)}else if(a==='qp'){NDS.q=Math.min(20,NDS.q+1);if(NDS.it.s!==''&&NDS.it.s!=null)NDS.q=Math.min(NDS.q,NDS.it.s);ndSheet(true)}
  else if(a==='ex'){const k=b.dataset.x;NDS.ex[k]=!NDS.ex[k];ndSheet(true)}
