@@ -581,7 +581,8 @@ html.nd4 .nds{margin:2px 0 0}
 html.nd4 .nds input{height:36px;font-size:13.5px}
 html.nd4 .v2sec{margin:8px 2px 4px}
 html.nd4 .ndcats{margin-top:0;padding-top:2px;padding-bottom:6px}
-html.nd2.nd4 .ndtabs{width:100%!important;max-width:none!important;left:0!important;transform:none!important;bottom:0!important;border-radius:22px 22px 0 0!important;background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 -10px 30px -12px #0006,0 -1px 0 var(--ln)!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+html.nd2.nd4 .ndtabs{bottom:calc(6px + env(safe-area-inset-bottom))!important}
+html.nd4 body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(6px + env(safe-area-inset-bottom));background:#fff;z-index:19;pointer-events:none}
 html.nd4 #app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 html.nd4 .sh{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
 html.nd4 .sh>b:first-child{font-size:19px;display:block;margin-bottom:6px}
