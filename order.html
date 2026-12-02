@@ -581,9 +581,12 @@ html.nd4 .nds{margin:2px 0 0}
 html.nd4 .nds input{height:36px;font-size:13.5px}
 html.nd4 .v2sec{margin:8px 2px 4px}
 html.nd4 .ndcats{margin-top:0;padding-top:2px;padding-bottom:6px}
-html.nd2.nd4 .ndtabs{width:100%!important;max-width:none!important;left:0!important;transform:none!important;bottom:0!important;border-radius:22px 22px 0 0!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;box-shadow:0 -6px 20px -10px #0007!important;transition:translate .28s cubic-bezier(.22,.8,.3,1)}
+html.nd2.nd4 .ndtabs{width:100%!important;max-width:none!important;left:0!important;transform:none!important;bottom:0!important;border-radius:20px 20px 0 0!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom))!important;box-shadow:0 -6px 20px -10px #0007!important;transition:translate .28s cubic-bezier(.22,.8,.3,1)}
+html.nd4 .ndtabs>button{padding:2px 0;font-size:10px;gap:1px}html.nd4 .ndtabs svg{width:19px;height:19px}
+html.nd4 .ndtabs .mid{margin-top:-20px}html.nd4 .ndtabs .mid>i{width:50px;height:50px;border-width:3px}
+html.nd4.ndhide .ndtabs{translate:0 180%}
 html.nd4.ndhide .ndtabs{translate:0 115%}
-html.nd4 #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html.nd4 #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 html.nd4 .sh{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
 html.nd4 .sh>b:first-child{font-size:19px;display:block;margin-bottom:6px}
 html.nd4 .sh .row{padding:8px 0}
@@ -620,7 +623,8 @@ html.nd4 .tl>div.d,html.nd4 .tl>div.c{opacity:1}
 html.nd4 .tl>div.d::before{background:var(--ac)}
 html.nd4 .tl i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);background:var(--card);position:relative;z-index:1;box-sizing:border-box}
 html.nd4 .tl .d i{background:var(--ac);border-color:var(--ac)}
-html.nd4 .tl .d i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:9px;border:solid var(--acink,#fff);border-width:0 2px 2px 0;transform:rotate(45deg)}
+html.nd4 .tl .d i{font-style:normal;color:var(--acink,#fff);font-size:7px;font-weight:800;display:grid;place-items:center;width:26px;height:26px}
+html.nd4 .tl>div{grid-template-columns:26px 1fr auto}html.nd4 .tl>div::before{left:12px;top:26px}
 html.nd4 .tl .c i{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
 html.nd4 .tl b{font-size:14.5px;display:block}html.nd4 .tl span{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
 html.nd4 .tl em{font-style:normal;font-size:12.5px;opacity:.7}
@@ -645,6 +649,7 @@ html.nd4 #bd h2{font-size:21px;margin:6px 0 4px}
 html.nd4 .stp{margin:16px 0 14px;padding:14px 6px 12px;background:var(--card);border:1px solid var(--ln);border-radius:20px}
 html.nd4 .stp div{font-size:11.5px;font-weight:600}
 html.nd4 .stp .d{color:var(--ink)}
+html.nd4 .stp i{font-size:10px;font-weight:800;font-style:normal;letter-spacing:-.2px}
 html.nd4 .cd{border-radius:20px;padding:6px 16px}
 html.nd4 .rt{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px 14px;margin-top:14px}
 html.nd4 .stars{gap:2px}html.nd4 .stars button{font-size:36px}
@@ -1162,12 +1167,13 @@ function sheet(){if(!cnt()){closeSh();return}const sv=savN();const need=!HM&&Q.n
  ${homeHTML}${(need&&!HM)?`<label class="mu">${t('tno')}</label><input id="tn" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="${t('tph')}" value="${esc(F.tn)}">`:''}${C.sa?'':pmHTML()}${(HM&&H.ty!=='dine')?'':`<label class="mu">${t('yname')}</label><input id="nm" maxlength="60" autocomplete="off" name="qo-nick" value="${esc(F.nm)}">`}<label class="mu">${t('note')}</label><input id="nt" maxlength="150" autocomplete="off" value="${esc(F.nt)}">
  <button class="big" id="sd" ${closed?'disabled style="opacity:.5"':''}>${closed?t('closedBtn'):t('confirm')}</button>${Q.wa?`<button class="big" id="wab" style="background:#25d366;color:#05301a">${t('wa')}</button>`:''}<button class="big" id="cl" style="background:var(--ln);color:var(--ink)">${t('back')}</button></div></div>`;
  $('#cl').onclick=closeSh;$('#sd').onclick=send;if(!C.sa)payQr(pmCur());$('#sh').onclick=e=>{if(e.target.id=='sh')closeSh()};bar()}
+const ne=x=>ND4()?String(x).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/gu,''):x;
 function placing(on){try{const o=$('#plc');if(!on){if(o)o.remove();return}if(!ND4()||o)return;const d=document.createElement('div');d.id='plc';d.innerHTML='<div class="plb"><i></i><b>'+T2('অর্ডার পাঠানো হচ্ছে…','Placing your order…')+'</b><span>'+T2('একটু অপেক্ষা করুন','Please wait a moment')+'</span></div>';document.body.appendChild(d)}catch(e){}}
 window.__again=function(){try{const o=lastO;if(!o)return;const c={};(o.items||[]).forEach(x=>{c[x.id]={q:x.q}});ls(cartKey(),JSON.stringify({t:Date.now(),c}))}catch(e){}location.href='?s='+uid+(tbl?'&t='+encodeURIComponent(tbl):'')+(HM?'&h=1':'')+KP()};
-function trkTl(o,home,st){const dl=o.type==='delivery',pk=o.type==='pickup',tm=x=>x?new Date(x).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
- const S=[[T2('অর্ডার দেওয়া হয়েছে','Order placed'),T2('আপনার অর্ডার দোকানে পৌঁছেছে','Your order reached the shop'),tm(o.t),st>=0],[T2('দোকান গ্রহণ করেছে','Accepted by the shop'),o.eta&&st==1?T2('প্রায় '+Math.max(1,Math.ceil((o.eta-Date.now())/6e4))+' মিনিটে প্রস্তুত','Ready in about '+Math.max(1,Math.ceil((o.eta-Date.now())/6e4))+' min'):T2('অর্ডার তৈরির কাজ শুরু','Preparing your order'),'',st>=1],[dl?T2('রওনা দিয়েছে','Out for delivery'):pk?T2('নেওয়ার জন্য প্রস্তুত','Ready for pick-up'):T2('অর্ডার প্রস্তুত','Order ready'),'','',st>=2],[dl?T2('ডেলিভারি হয়েছে','Delivered'):pk?T2('হস্তান্তর হয়েছে','Collected'):T2('পরিবেশন হয়েছে','Served'),'','',st>=3]];
+function trkTl(o,home,st){const dl=o.type==='delivery',pk=o.type==='pickup',tm=x=>x?new Date(x).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+ const S=[[T2('অর্ডার দেওয়া হয়েছে','Order placed'),T2('আপনার অর্ডার দোকানে পৌঁছেছে','Your order reached the shop'),tm(o.t),st>=0],[T2('দোকান গ্রহণ করেছে','Accepted by the shop'),o.eta&&st==1?T2('প্রায় '+Math.max(1,Math.ceil((o.eta-Date.now())/6e4))+' মিনিটে প্রস্তুত','Ready in about '+Math.max(1,Math.ceil((o.eta-Date.now())/6e4))+' min'):T2('অর্ডার তৈরির কাজ শুরু','Preparing your order'),tm(o.ta),st>=1],[dl?T2('রওনা দিয়েছে','Out for delivery'):pk?T2('নেওয়ার জন্য প্রস্তুত','Ready for pick-up'):T2('অর্ডার প্রস্তুত','Order ready'),'',tm(o.tr),st>=2],[dl?T2('ডেলিভারি হয়েছে','Delivered'):pk?T2('হস্তান্তর হয়েছে','Collected'):T2('পরিবেশন হয়েছে','Served'),'',tm(o.ts),st>=3]];
  const cur=S.findIndex(x=>!x[3]);
- return `<div class="tl"><b class="tlh">${T2('অর্ডারের অগ্রগতি','Order progress')}</b>${S.map((x,i)=>`<div class="${x[3]?'d':i===cur?'c':''}"><i></i><div><b>${x[0]}</b>${x[3]||i===cur?`<span>${x[1]}</span>`:''}</div><em>${x[2]}</em></div>`).join('')}</div>`}
+ return `<div class="tl"><b class="tlh">${T2('অর্ডারের অগ্রগতি','Order progress')}</b>${S.map((x,i)=>`<div class="${x[3]?'d':i===cur?'c':''}"><i>${x[3]?(i+1)*25+'%':''}</i><div><b>${x[0]}</b>${x[3]||i===cur?`<span>${x[1]}</span>`:''}</div><em>${x[2]}</em></div>`).join('')}</div>`}
 async function send(){
  const o=collect();if(!o)return;const tn=o.table;
  const pc=C.sa?null:payCfg(pmCur());let pay=null;
@@ -1204,8 +1210,8 @@ function paint(){try{if(!lastO){connecting();return}paint0()}catch(e){$('#bd').i
 function paint0(){const o=lastO;if(!o)return;if(document.activeElement&&document.activeElement.id==='rc'){dirty=true;return}
  const home=o.type==='pickup'||o.type==='delivery',can=o.status=='cancelled',st=o.status=='new'?(lastPend?-1:0):o.status=='accepted'?1:o.status=='ready'?2:3;
  const vs=o.status=='ready'?1:(o.status=='served'||o.status=='billed')?2:0,VF=['wait','ready','served'],VA=[1,1.304,1.837];
- $('#bd').innerHTML=(R4()?'':BKB())+(lastPend&&o.status=='new'?`<div class="cd" style="margin-bottom:10px;background:#5a3b12;animation:none">${t(navigator.onLine===false?'pend':'pend2')}${dbg&&P.get('debug')?`<br><small>⚙ ${esc(dbg)}</small>`:''}</div>`:(dbg&&P.get('debug')&&o.status=='new'?`<div class="mu" style="text-align:center;font-size:.8em;margin-bottom:6px">⚙ ${esc(dbg)}</div>`:''))+''+`<div style="text-align:center">${can?`<div class="ok${can?' okx':''}" style="cursor:pointer" onclick="location.href='?s=${uid}${tbl?'&t='+encodeURIComponent(tbl):''}${HM?'&h=1':''}${KP()}'">✕</div>`:R4()?(R9()?d8(o,vs,home):d4(o,vs,home)):`<div class="hero">${vs==0?(ND2()?doneBanner():(isCoffee()?BIMG:'👨‍🍳')):vs==1?(o.type==='pickup'?'🛍️':o.type==='delivery'?'🛵':isCoffee()?'☕':'🍽️'):'✅'}</div>`+`<span class="bdg">${t(home?'hvw':'vw')[vs]}</span>`}<h2 style="margin:6px 0">${can?t('sorry'):(vs==0?(lastPend&&o.status=='new'?T2('অর্ডার পাঠানো হচ্ছে…','Sending your order…'):t('sent')):vs==1?t('vt')[1]:'❤')}</h2><div class="mu">${can?'':(vs==0?t('vt')[0]+'<br>':vs==2?t('vt')[2]+'<br>':(o.type==='pickup'?t('pkGo')+'<br>':o.type==='delivery'?t('dlGo')+'<br>':''))}${o.type==='delivery'?t('dl')+' · ':o.type==='pickup'?t('pk')+' · ':''}${o.table&&o.table!='-'?t('table')+esc(o.table)+' · ':''}${esc(o.name||'')}</div></div>
- ${payHtml(o)}${riderHtml(o)}${nudgeHtml(o)}${paidHtml(o)}${can?'':`<div class="stp">${(home?t(o.type==='pickup'?'hpk':'hdl'):t('steps')).map((s,k)=>`<div class="${k<=st?'d':''}"><i>${k<=st?'✓':k+1}</i>${s}</div>`).join('')}</div>`}
+ $('#bd').innerHTML=(R4()?'':BKB())+(lastPend&&o.status=='new'?`<div class="cd" style="margin-bottom:10px;background:#5a3b12;animation:none">${t(navigator.onLine===false?'pend':'pend2')}${dbg&&P.get('debug')?`<br><small>⚙ ${esc(dbg)}</small>`:''}</div>`:(dbg&&P.get('debug')&&o.status=='new'?`<div class="mu" style="text-align:center;font-size:.8em;margin-bottom:6px">⚙ ${esc(dbg)}</div>`:''))+''+`<div style="text-align:center">${can?`<div class="ok${can?' okx':''}" style="cursor:pointer" onclick="location.href='?s=${uid}${tbl?'&t='+encodeURIComponent(tbl):''}${HM?'&h=1':''}${KP()}'">✕</div>`:R4()?(R9()?d8(o,vs,home):d4(o,vs,home)):`<div class="hero">${vs==0?(ND2()?doneBanner():(isCoffee()?BIMG:'👨‍🍳')):vs==1?(o.type==='pickup'?'🛍️':o.type==='delivery'?'🛵':isCoffee()?'☕':'🍽️'):'✅'}</div>`+`<span class="bdg">${t(home?'hvw':'vw')[vs]}</span>`}<h2 style="margin:6px 0">${can?t('sorry'):(vs==0?(lastPend&&o.status=='new'?T2('অর্ডার পাঠানো হচ্ছে…','Sending your order…'):t('sent')):vs==1?t('vt')[1]:(ND4()?T2('ধন্যবাদ','Thank you'):'❤'))}</h2><div class="mu">${can?'':(vs==0?t('vt')[0]+'<br>':vs==2?ne(t('vt')[2]).replace(/❤\uFE0F?/g,'')+'<br>':(o.type==='pickup'?t('pkGo')+'<br>':o.type==='delivery'?t('dlGo')+'<br>':''))}${o.type==='delivery'?ne(t('dl'))+' · ':o.type==='pickup'?ne(t('pk'))+' · ':''}${o.table&&o.table!='-'?t('table')+esc(o.table)+' · ':''}${esc(o.name||'')}</div></div>
+ ${payHtml(o)}${riderHtml(o)}${nudgeHtml(o)}${paidHtml(o)}${can?'':`<div class="stp">${(home?t(o.type==='pickup'?'hpk':'hdl'):t('steps')).map((s,k)=>`<div class="${k<=st?'d':''}"><i>${k<=st?(ND4()?(k+1)*25+'%':'✓'):k+1}</i>${s}</div>`).join('')}</div>`}
  ${notifBtn(can,vs)}${homeExtra(o,home,vs,can)}<div class="cd" style="animation:none">${o.items.map(x=>`<div class="row"><span>${esc(nmId(x))} × ${x.q}</span><b>${x.o>x.p?`<s class="mu" style="font-weight:500">${m(x.o*x.q)}</s> `:''}${m(x.p*x.q)}</b></div>`).join('')}${o.fee?`<div class="row"><span>${t('fee')}</span><b>${m(o.fee)}</b></div>`:''}<div class="row" style="border-top:1px solid var(--ln)"><span><b>${t('total')}</b></span><b>${m(o.total)}</b></div></div>
  ${can?`<button class="big" onclick="location.href='?s=${uid}${tbl?'&t='+encodeURIComponent(tbl):''}${HM?'&h=1':''}${KP()}'">${T2('আবার অর্ডার করুন','Order again')}</button>`:''}${ND4()&&!can?trkTl(o,home,st)+`<div class="trb"><button class="big" onclick="window.__again()">${T2('আবার অর্ডার করুন','Buy again')}</button><button class="big" style="background:var(--ln);color:var(--ink)" onclick="location.href='?s=${uid}${tbl?'&t='+encodeURIComponent(tbl):''}${HM?'&h=1':''}${KP()}'">${T2('মেনুতে ফিরুন','Back to menu')}</button></div>`:''}
  ${can||st<1?'':ratingHTML()}
