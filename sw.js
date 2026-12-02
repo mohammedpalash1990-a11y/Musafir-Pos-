@@ -1,5 +1,5 @@
-var V='musafir-pos-v134';
-var CORE=['./','./index.html','./order.html','./manifest.json','./menu-manifest.json','./logo-192.png','./logo-512.png','./favicon-32.png'];
+var V='musafir-pos-v135';
+var CORE=['./','./index.html','./order.html','./cinema.js','./manifest.json','./menu-manifest.json','./logo-192.png','./logo-512.png','./favicon-32.png'];
 var VID=[];
 var FB='https://www.gstatic.com/firebasejs/10.12.2/';
 var CDN=[FB+'firebase-app.js',FB+'firebase-auth.js',FB+'firebase-firestore.js',FB+'firebase-component.js',FB+'firebase-logger.js',FB+'firebase-util.js','https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap'];
@@ -26,7 +26,7 @@ function vid(r){
  }).catch(function(){return Response.error()})}
 
 self.addEventListener('fetch',function(e){
- var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(/\/admin(\.html)?\/?$/.test(u.pathname))return;if(u.searchParams.has('_v'))return;var NAV=/\/order(\.htm)?(\.html)?(\/.*)?$|\/order\.htm/.test(u.pathname)?'./order.html':'./index.html';
+ var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(/\/admin(\.html)?\/?$/.test(u.pathname))return;if(u.searchParams.has('_v'))return;var NAV=/\/order(\.htm)?(\.html)?(\/.*)?$|\/order\.htm/.test(u.pathname)?'./order.html','./cinema.js':'./index.html';
  var ok=u.origin===location.origin||u.host==='www.gstatic.com'||u.host==='fonts.gstatic.com'||u.host==='fonts.googleapis.com';
  if(!ok)return;
  if(u.origin===location.origin&&/\.(mp4|webm)$/.test(u.pathname)){e.respondWith(vid(r));return}
@@ -51,4 +51,4 @@ self.addEventListener('fetch',function(e){
 
 self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){for(var i=0;i<l.length;i++){if('focus' in l[i])return l[i].focus()}return clients.openWindow('./')}))});
 
-self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){for(var i=0;i<l.length;i++){if('focus' in l[i])return l[i].focus()}return self.clients.openWindow('./order.html')}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){for(var i=0;i<l.length;i++){if('focus' in l[i])return l[i].focus()}return self.clients.openWindow('./order.html','./cinema.js')}))});

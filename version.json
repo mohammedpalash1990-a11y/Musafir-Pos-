@@ -1,8 +1,19 @@
 {
-  "release": 12,
-  "name": "P12",
-  "notes": "P12: session-start safeguard, no motion replay on refresh.",
+  "release": 13,
+  "name": "P13",
+  "notes": "P13: cinematic QR menu style (optional, setting).",
   "history": [
+    {
+      "release": 13,
+      "name": "P13",
+      "date": "2026-12-02",
+      "features": [
+        {
+          "bn": "QR মেনুর নতুন সিনেমাটিক স্টাইল (সেটিংসে ক্লাসিকের সাথে অন/অফ)",
+          "en": "Cinematic QR menu style (switch with Classic in settings)"
+        }
+      ]
+    },
     {
       "release": 12,
       "name": "P12",
@@ -280,6 +291,6 @@
       ]
     }
   ],
-  "build": 16,
+  "build":2,
   "built": "30 Nov 2026"
 }
