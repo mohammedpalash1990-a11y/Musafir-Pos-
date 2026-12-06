@@ -15,6 +15,10 @@
         {
           "bn": "স্ট্যাম্প কার্ড (বারকোড ও ক্যালেন্ডার প্রিন্ট, স্ক্যান), Gmail-ফোন একত্র, রিফান্ডে পয়েন্ট ফেরত",
           "en": "Stamp card (printable barcode + calendar, scan), Gmail/phone merge, points reversed on refund"
+        },
+        {
+          "bn": "রিওয়ার্ড পেজ (ধাপে ধাপে অগ্রগতি), নেভিগেশনে মেনুর জায়গায় রিওয়ার্ড, ফোন কাস্টমারের জন্য কার্ড কোড পাসওয়ার্ড",
+          "en": "Rewards page with step progress, Rewards tab replaces Menu, card code as password for phone customers"
         }
       ]
     },
@@ -306,6 +310,6 @@
       ]
     }
   ],
-  "build": 21,
+  "build": 22,
   "built": "30 Nov 2026"
 }
