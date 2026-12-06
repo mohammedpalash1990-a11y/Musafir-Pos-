@@ -11,6 +11,10 @@
         {
           "bn": "লয়্যালটি: পয়েন্ট, মাসিক চেক-ইন ক্রেডিট, পেমেন্টে ব্যবহার, QR মেনুতে দেখা (সেটিংসে অন/অফ)",
           "en": "Loyalty: points, monthly check-in credit, use at payment, shown in the QR menu (on/off in settings)"
+        },
+        {
+          "bn": "স্ট্যাম্প কার্ড (বারকোড ও ক্যালেন্ডার প্রিন্ট, স্ক্যান), Gmail-ফোন একত্র, রিফান্ডে পয়েন্ট ফেরত",
+          "en": "Stamp card (printable barcode + calendar, scan), Gmail/phone merge, points reversed on refund"
         }
       ]
     },
@@ -302,6 +306,6 @@
       ]
     }
   ],
-  "build": 20,
+  "build": 21,
   "built": "30 Nov 2026"
 }
