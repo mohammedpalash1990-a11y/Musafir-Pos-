@@ -2888,7 +2888,7 @@ Object.assign(AR,{'View (sales summary)':'عرض (ملخص المبيعات)','P
 var SK='pos_loy',D={c:{}},cur=null,pT=0,big=0;
 try{var j0=JSON.parse(localStorage.getItem(SK));if(j0&&j0.c)D=j0}catch(e){}if(!D.al)D.al={};
 function rel(){try{return !!(window.relOn&&relOn(14))}catch(e){return false}}
-function def(){var sa=S.country=='SA';return {on:0,pe:1,sp:100,ea:10,rp:100,rv:10,rmin:100,rmax:30,cap:200,exp:365,ci:1,cl:30,cd:15,cmin:sa?10:100,cv:sa?10:100,cx:30,tb:'',te:''}}
+function def(){var sa=S.country=='SA';return {on:0,pe:1,rf:1,rfa:50,rfb:50,rfm:10,sp:100,ea:10,rp:100,rv:10,rmin:100,rmax:30,cap:200,exp:365,ci:1,cl:30,cd:15,cmin:sa?10:100,cv:sa?10:100,cx:30,tb:'',te:''}}
 function cfg(){var o=def(),s=S.loy||{};for(var k in s)o[k]=s[k];return o}
 function on(){return rel()&&!!(S.loy&&+S.loy.on)}
 function nph(p){var d=String(p||'').replace(/\D/g,'');return d.length>=8?d.slice(-9):''}
@@ -2897,7 +2897,7 @@ function sod(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
 function rs(k){return (D.al&&D.al[k])||k}
 function newCode(){var a=new Uint8Array(8),x='';(window.crypto||{getRandomValues:function(z){for(var i=0;i<z.length;i++)z[i]=Math.random()*256}}).getRandomValues(a);for(var i=0;i<8;i++)x+=(a[i]%36).toString(36);return ('MC'+x).toUpperCase()}
 function find(code){code=String(code||'').trim().toUpperCase();for(var k in D.c){var r=D.c[k];if(r.cd===code||(r.cds||[]).indexOf(code)>-1)return r}return null}
-function ensure(cu,t){var r=D.c[cu.k];if(!r)r=D.c[cu.k]={k:cu.k,pts:0,life:0,cr:[],ds:[],ps:0,got:0,j:t,tc:1,h:[],ph:cu.ph||'',n:cu.g?String(cu.g).slice(0,60):'',cd:cu.k.charAt(0)=='g'?newCode():''};return r}
+function ensure(cu,t){var r=D.c[cu.k];if(!r){r=D.c[cu.k]={k:cu.k,pts:0,life:0,cr:[],ds:[],ps:0,got:0,j:t,tc:1,h:[],ph:cu.ph||'',n:cu.g?String(cu.g).slice(0,60):(cu.nm?String(cu.nm).slice(0,40):''),cd:cu.k.charAt(0)=='g'?newCode():''};var inv=(+cfg().rf&&cu.rf)?find(cu.rf):null;if(inv&&inv.k!==cu.k&&rs(inv.k)!==cu.k)r.rb=inv.k}return r}
 function mk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)}
 function dk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function ppv(){var c=cfg();return +c.rp>0?c.rv/c.rp:0}
@@ -2925,7 +2925,7 @@ function tcDef(c,l){var n=function(x){return +x};
  if(l=='en')return '1) Points and check-ins are added automatically after purchases. We recognise you by your phone number or Gmail.\n2) Points and credit have no cash value and cannot be transferred.\n3) Points can be used up to '+n(c.rmax)+'% of a bill ('+n(c.rp)+' points = '+n(c.rv)+'), minimum '+n(c.rmin)+' points.\n4) Points expire after '+(n(c.exp)>0?n(c.exp)+' days without a purchase':'never')+'. Bonus credit is valid for '+(n(c.cx)>0?n(c.cx)+' days':'no time limit')+'.\n5) The shop may cancel points in case of misuse and may change these terms.\n6) Your phone number is used only for this programme.';
  return '১) কেনাকাটার পর পয়েন্ট ও চেক-ইন নিজে থেকে যোগ হয়। ফোন নম্বর বা Gmail দিয়ে আপনাকে চেনা হয়।\n২) পয়েন্ট বা ক্রেডিট নগদ টাকায় বদলানো বা অন্যকে দেওয়া যায় না।\n৩) বিলের সর্বোচ্চ '+n(c.rmax)+'% পর্যন্ত পয়েন্ট ব্যবহার করা যাবে ('+n(c.rp)+' পয়েন্ট = '+n(c.rv)+'), কমপক্ষে '+n(c.rmin)+' পয়েন্ট লাগবে।\n৪) '+(n(c.exp)>0?n(c.exp)+' দিন কেনাকাটা না করলে পয়েন্টের মেয়াদ শেষ।':'পয়েন্টের মেয়াদ নেই।')+' বোনাস ক্রেডিটের মেয়াদ '+(n(c.cx)>0?n(c.cx)+' দিন।':'সীমাহীন।')+'\n৫) অপব্যবহার ধরা পড়লে দোকান পয়েন্ট বাতিল করতে পারবে এবং শর্ত বদলাতে পারবে।\n৬) আপনার ফোন নম্বর শুধু এই প্রোগ্রামের জন্য ব্যবহার হবে।'}
 function tcTxt(c,l){var v=l=='en'?c.te:c.tb;return String(v||'').trim()?String(v):tcDef(c,l)}
-function pubCfg(){if(!on())return null;var c=cfg(),o={};['pe','sp','ea','rp','rv','rmin','rmax','ci','cl','cd','cmin','cv','cx','exp'].forEach(function(k){o[k]=+c[k]||0});o.tb=tcTxt(c,'bn').slice(0,1500);o.te=tcTxt(c,'en').slice(0,1500);return o}
+function pubCfg(){if(!on())return null;var c=cfg(),o={};['pe','rf','rfa','rfb','sp','ea','rp','rv','rmin','rmax','ci','cl','cd','cmin','cv','cx','exp'].forEach(function(k){o[k]=+c[k]||0});o.tb=tcTxt(c,'bn').slice(0,1500);o.te=tcTxt(c,'en').slice(0,1500);return o}
 function onSale(s){var cu=cur;cur=null;
  if(!on()||!cu||!cu.k)return;
  var c=cfg(),t=s.t||now(),r=D.c[cu.k];
@@ -2941,10 +2941,11 @@ function onSale(s){var cu=cur;cur=null;
  var base=Math.max(0,+s.total||0);
  if(+c.pe&&+c.sp>0&&base>0){var e=Math.floor(base/c.sp*c.ea+1e-9),d0=dk(t);if(r.dd!==d0){r.dd=d0;r.dp=0}var room=+c.cap>0?Math.max(0,c.cap-(r.dp||0)):e;e=Math.min(e,room);if(e>0){r.pts=(+r.pts||0)+e;r.life=(r.life||0)+e;r.dp=(r.dp||0)+e;ev.e=e}}
  if(+c.ci&&+c.cd>0&&base>0&&base>=c.cmin){var sd=sod(t),cl0=(+c.cl||30)*864e5;if(!r.ps||t>=r.ps+cl0){r.ps=sd;r.ds=[];r.got=0}var d1=Math.round((sd-r.ps)/864e5);if(r.ds.indexOf(d1)<0)r.ds.push(d1);if(!r.got&&r.ds.length>=c.cd){r.got=1;if(+c.cv>0){r.cr.push({v:+c.cv,x:+c.cx>0?t+c.cx*864e5:0,t:t});ev.b=+c.cv}}}
+ var ivk='';if(+c.rf&&r.rb&&!r.rd&&base>0){r.rd=1;var iv=D.c[rs(r.rb)];if(+c.rfb>0){r.pts=(+r.pts||0)+(+c.rfb);r.life=(r.life||0)+(+c.rfb);ev.rb=+c.rfb}if(iv&&iv!==r&&(iv.rc||0)<c.rfm&&+c.rfa>0){iv.pts=(+iv.pts||0)+(+c.rfa);iv.life=(iv.life||0)+(+c.rfa);iv.rc=(iv.rc||0)+1;iv.u=now();iv.last=t;iv.h=(iv.h||[]).concat([{t:t,no:s.no,pu:0,cu:0,e:0,b:0,rf:+c.rfa}]).slice(-6);ivk=iv.k}}
  r.last=t;r.u=now();r.h=(r.h||[]).concat([ev]).slice(-6);D.c[cu.k]=r;
  s.loy={k:cu.k,pu:ev.pu,cu:ev.cu,e:ev.e,b:ev.b,n:(r.ds||[]).length};
- lsv();push();pub(cu.k);
- var m=[];if(ev.e)m.push('+'+ev.e+L(' পয়েন্ট',' pts'));if(ev.b)m.push(L('🎁 বোনাস ক্রেডিট ','🎁 bonus credit ')+ev.b);
+ lsv();push();pub(cu.k);if(ivk)pub(ivk);
+ var m=[];if(ev.rb)m.push('🤝 +'+ev.rb);if(ev.e)m.push('+'+ev.e+L(' পয়েন্ট',' pts'));if(ev.b)m.push(L('🎁 বোনাস ক্রেডিট ','🎁 bonus credit ')+ev.b);
  if(m.length)setTimeout(function(){toast('⭐ '+m.join(' · '))},300)}
 function link(p,g){if(p===g||rs(p)===rs(g))return;g=rs(g);var a=D.c[p],b=D.c[g];D.al[p]=g;
  if(a){if(!b){a.k=g;D.c[g]=a;b=a}else{b.pts=(+b.pts||0)+(+a.pts||0);b.life=(+b.life||0)+(+a.life||0);b.cr=(b.cr||[]).concat(a.cr||[]);if((+a.ps||0)>(+b.ps||0)){b.ps=a.ps;b.ds=a.ds||[];b.got=a.got}b.last=Math.max(+b.last||0,+a.last||0);if(a.cd){if(!b.cd)b.cd=a.cd;else b.cds=(b.cds||[]).concat([a.cd])}if(!b.ph)b.ph=a.ph||''}delete D.c[p]}
@@ -2952,18 +2953,35 @@ function link(p,g){if(p===g||rs(p)===rs(g))return;g=rs(g);var a=D.c[p],b=D.c[g];
  lsv();push();pub(g)}
 function linkPh(){if(!cur||cur.k.charAt(0)!='g')return;var v=prompt(L('এই Gmail কাস্টমারের ফোন নম্বর','Phone number for this Gmail customer'),'');if(!v)return;if(!nph(v)){toast(L('সঠিক ফোন নম্বর দিন','Enter a valid phone number'));return}link('p:'+nph(v),cur.k);toast(L('ফোন জুড়ে গেছে','Phone linked'));refresh()}
 function fromOrder(o){if(!on())return;var g=o.cuid?'g:'+o.cuid:'',p=nph(o.phone)?'p:'+nph(o.phone):'';if(g&&p)link(p,g);var k=rs(g||p);if(!k)return;if(cur&&cur.k===k)return;var r=D.c[k];
- cur={k:k,ph:k.charAt(0)=='p'?k.slice(2):'',g:k.charAt(0)=='g'?((r&&r.n)||o.cn||o.cname||''):'',up:0,uc:0,tc:!!r}}
+ var mr=/\[REF:(MC[0-9A-Z]{8})\]/.exec(o.note||'');cur={k:k,ph:k.charAt(0)=='p'?k.slice(2):'',g:k.charAt(0)=='g'?((r&&r.n)||o.cn||o.cname||''):'',nm:o.name||'',rf:mr?mr[1]:'',up:0,uc:0,tc:!!r}}
 function reset(){cur=null}
 function refresh(){try{if(pays&&pays.length>1)pays=null}catch(e){}openCart();render()}
-function scan(v){var r=find(v);if(!r){toast(L('কার্ড পাওয়া যায়নি','Card not found'));cur=null}else{var k=rs(r.k);cur={k:k,ph:r.ph||'',g:k.charAt(0)=='g'?(r.n||''):'',up:0,uc:0,tc:true}}refresh()}
-function setPh(v){if(!on())return;v=String(v||'').trim();if(/[a-z]/i.test(v)){scan(v);return}if(!v){cur=null}else if(!nph(v)){toast(L('সঠিক ফোন নম্বর দিন','Enter a valid phone number'));cur=null}else{var k=rs('p:'+nph(v)),r0=D.c[k];cur={k:k,ph:k.charAt(0)=='p'?k.slice(2):'',g:k.charAt(0)=='g'?((r0&&r0.n)||''):'',up:0,uc:0,tc:!!r0}}refresh()}
+var pick=null;
+function selr(r){var k=rs(r.k);cur={k:k,ph:r.ph||'',g:k.charAt(0)=='g'?(r.n||''):'',up:0,uc:0,tc:true};pick=null}
+function scan(v){var r=find(v);if(!r){var q=String(v).trim().toLowerCase(),m=[];if(q.length>=2)Object.keys(D.c).forEach(function(k){var x=D.c[k];if(String(x.n||'').toLowerCase().indexOf(q)>-1)m.push(x)});
+  if(m.length==1)r=m[0];else if(m.length>1){pick=m.slice(0,6);cur=null;refresh();return}}
+ if(!r){toast(L('কার্ড বা কাস্টমার পাওয়া যায়নি','Card or customer not found'));cur=null}else selr(r);refresh()}
+function pickK(i){if(pick&&pick[i]){selr(pick[i]);refresh()}}
+function slip(v){var m=/(INV\d{8}-\d+)/i.exec(String(v));if(!m){toast(L('স্লিপ কোড বোঝা যায়নি','Unreadable slip code'));return}var id=m[1].toUpperCase(),sl=H.filter(function(x){try{return invCode(x)==id}catch(e){return false}})[0],tq=/;T:(-?[\d.]+)/.exec(String(v));
+ if(!sl){ask(L('❌ এই স্লিপ এই দোকানের রেকর্ডে নেই: ','❌ Not in this shop\'s records: ')+id,function(){},L('ঠিক আছে','OK'));return}
+ var ln=[id,new Date(sl.t).toLocaleString(),L('মোট ','Total ')+$$(sl.total),L('পেমেন্ট ','Payment ')+(sl.pay||'')],rf=0;
+ if(tq&&Math.abs(+tq[1]-sl.total)>0.01)ln.push(L('⚠ QR-এর টাকা মিলছে না','⚠ QR amount differs'));
+ try{rf=refundedAmt(sl.no)}catch(e){}if(sl.refund)ln.push(L('রিফান্ড স্লিপ','Refund slip'));else if(rf>0)ln.push(L('রিফান্ড হয়েছে ','Refunded ')+$$(rf));
+ if(sl.loy)ln.push('⭐ '+L('জমা ','Earned ')+(sl.loy.e||0)+(sl.loy.pu?L(' · ব্যবহার ',' · used ')+sl.loy.pu:'')+(sl.loy.cu?L(' · ক্রেডিট ',' · credit ')+sl.loy.cu:'')+(sl.loy.b?L(' · বোনাস ',' · bonus ')+sl.loy.b:''));else ln.push(L('এই বিলে লয়্যালটি যোগ হয়নি','No loyalty on this bill'));
+ ask(ln.join(' · '),function(){},L('ঠিক আছে','OK'))}
+function go(v){v=String(v||'').trim();if(/INV/i.test(v)){slip(v);return}setPh(v)}
+function chk(v){v=String(v||'').trim();if(!v)return;if(/INV/i.test(v)){slip(v);return}var r=find(v);if(!r&&nph(v))r=D.c[rs('p:'+nph(v))];if(!r){toast(L('পাওয়া যায়নি','Not found'));return}var w=view(r),c=cfg();
+ ask([r.n||r.k,'⭐ '+w.pts,'🎁 '+$$(w.cv),'📅 '+w.ds.length+'/'+c.cd,L('রেফার ','Referrals ')+(r.rc||0),'🪪 '+(r.cd||'-')].join(' · '),function(){},L('ঠিক আছে','OK'))}
+function fld(k,v){if(!cur)return;v=String(v||'').trim();if(k=='rf'){v=v.toUpperCase().slice(0,12);if(v&&!find(v))toast(L('এই রেফার কোড পাওয়া যায়নি','Referral code not found'))}else v=v.slice(0,40);cur[k]=v;refresh()}
+function setPh(v){if(!on())return;v=String(v||'').trim();pick=null;if(/[^\d\s+\-()]/.test(v)){scan(v);return}if(!v){cur=null}else if(!nph(v)){toast(L('সঠিক ফোন নম্বর দিন','Enter a valid phone number'));cur=null}else{var k=rs('p:'+nph(v)),r0=D.c[k];cur={k:k,ph:k.charAt(0)=='p'?k.slice(2):'',g:k.charAt(0)=='g'?((r0&&r0.n)||''):'',up:0,uc:0,tc:!!r0}}refresh()}
 function clr(){cur=null;refresh()}
 function tc(v){if(cur)cur.tc=!!v;refresh()}
 function tgl(k){if(cur){cur[k]=!cur[k];refresh()}}
 function tcShow(){var c=cfg();ask(tcTxt(c,S.lang=='en'?'en':'bn'),function(){},L('ঠিক আছে','OK'))}
 function row(){if(!on())return '';var c=cfg(),h='<div class="dl"><span>⭐ '+L('লয়্যালটি','Loyalty')+'</span>';
  if(cur&&cur.k.charAt(0)=='g')h+='<span class="mute" style="max-width:55%;overflow:hidden;text-overflow:ellipsis">'+esc(cur.g||'Gmail')+' <button onclick="LOY.clr()">✕</button></span></div>';
- else h+='<input type="tel" inputmode="tel" placeholder="'+L('ফোন / কার্ড স্ক্যান','Phone / scan card')+'" value="'+esc(cur?cur.ph:'')+'" style="max-width:170px" onchange="LOY.setPh(this.value)"></div>';
+ else h+='<input type="tel" inputmode="tel" placeholder="'+L('ফোন / নাম / কার্ড','Phone / name / card')+'" value="'+esc(cur?cur.ph:'')+'" style="max-width:150px" onchange="LOY.go(this.value)"><button onclick="var i=this.previousElementSibling;i.focus();i.select()">▥ '+L('স্ক্যান','Scan')+'</button></div>';
+ if(pick&&!cur)h+='<div class="ract">'+pick.map(function(r,i){return '<button onclick="LOY.pickK('+i+')">'+esc(r.n||r.ph||r.k)+'</button>'}).join('')+'</div>';
  if(!cur)return h;
  var r=D.c[cur.k],vw=view(r),pl=plan(rnd2(sub()));
  if(r){h+='<div class="sm1 mute"><span>⭐ '+vw.pts+L(' পয়েন্ট',' pts')+' (≈'+$$(vw.pts*ppv())+')</span>'+(vw.cv>0?'<span>🎁 '+$$(vw.cv)+'</span>':'')+(+c.ci?'<span>📅 '+vw.ds.length+'/'+c.cd+' ('+L('বাকি ','left ')+Math.max(0,c.cd-vw.ds.length)+')</span>':'')+'</div>';
@@ -2972,9 +2990,10 @@ function row(){if(!on())return '';var c=cfg(),h='<div class="dl"><span>⭐ '+L('
   if(cur.k.charAt(0)=='g'&&!(r.al||[]).length)b+='<button onclick="LOY.linkPh()">📞 '+L('ফোন জুড়ুন','Link phone')+'</button>';
   b+='<button onclick="LOY.card(\''+esc(cur.k)+'\')">🖨 '+L('কার্ড','Card')+'</button>';
   if(b)h+='<div class="ract">'+b+'</div>'}
- else h+='<div class="sm1 mute"><span>'+L('নতুন কাস্টমার','New customer')+'</span></div><div class="dl"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" '+(cur.tc?'checked':'')+' onchange="LOY.tc(this.checked)"> '+L('কাস্টমার শর্তে রাজি','Customer accepts terms')+'</label><button onclick="LOY.tcShow()">'+L('শর্ত','Terms')+'</button><button onclick="LOY.card(\''+esc(cur.k)+'\')">🖨 '+L('কার্ড','Card')+'</button></div>';
+ else h+='<div class="sm1 mute"><span>'+L('নতুন কাস্টমার','New customer')+'</span></div><div class="dl"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" '+(cur.tc?'checked':'')+' onchange="LOY.tc(this.checked)"> '+L('কাস্টমার শর্তে রাজি','Customer accepts terms')+'</label><button onclick="LOY.tcShow()">'+L('শর্ত','Terms')+'</button><button onclick="LOY.card(\''+esc(cur.k)+'\')">🖨 '+L('কার্ড','Card')+'</button></div><div class="dl"><span>👤</span><input placeholder="'+L('নাম (ঐচ্ছিক)','Name (optional)')+'" value="'+esc(cur.nm||'')+'" onchange="LOY.fld(\'nm\',this.value)"></div>'+(+c.rf?'<div class="dl"><span>🤝</span><input placeholder="'+L('রেফার কোড (ঐচ্ছিক)','Referral code (optional)')+'" value="'+esc(cur.rf||'')+'" onchange="LOY.fld(\'rf\',this.value)"></div>':'');
+ if(r&&r.rb&&!r.rd&&+c.rf)h+='<div class="sm1 mute"><span>🤝 '+L('রেফারে এসেছে, প্রথম বিলে +','Referred, first bill gives +')+c.rfb+'</span></div>';
  return h}
-function set(k,v){var o=Object.assign({},S.loy||{});var R={sp:[1,1e6],ea:[0,1e5],rp:[1,1e6],rv:[0,1e6],rmin:[0,1e6],rmax:[1,100],cap:[0,1e6],exp:[0,3650],cl:[7,60],cd:[1,60],cmin:[0,1e6],cv:[0,1e6],cx:[0,3650]};
+function set(k,v){var o=Object.assign({},S.loy||{});var R={sp:[1,1e6],ea:[0,1e5],rp:[1,1e6],rv:[0,1e6],rmin:[0,1e6],rmax:[1,100],cap:[0,1e6],exp:[0,3650],cl:[7,60],cd:[1,60],rfa:[0,1e6],rfb:[0,1e6],rfm:[1,1000],cmin:[0,1e6],cv:[0,1e6],cx:[0,3650]};
  if(R[k]){v=parseFloat(v);if(!isFinite(v))v=R[k][0];v=Math.max(R[k][0],Math.min(R[k][1],v))}
  else if(k=='tb'||k=='te')v=String(v||'').slice(0,1500);else v=v?1:0;
  o[k]=v;S.loy=o;save();render()}
@@ -2988,6 +3007,7 @@ function page(){var c=cfg(),h='',y=SYM();
  h+='</div><div class="box">'+tg('ci','📅 '+L('মাসিক চেক-ইন অফার','Monthly check-in offer'),L('মাসে নির্দিষ্ট দিন কিনলে নিজে থেকে চেক-ইন, লক্ষ্য পূরণ হলে ফ্রি ক্রেডিট','Buy on enough days in a month to earn a free credit'),+c.ci);
  if(+c.ci)h+=fl('cl',L('চেক-ইন চক্র কত দিনের','Check-in period (days)'),c.cl,7)+fl('cd',L('চক্রে কত দিন কিনতে হবে','Days needed in the period'),c.cd,1)+fl('cmin',L('দিনে ন্যূনতম বিল ('+y+')','Minimum bill per day ('+y+')'),c.cmin)+fl('cv',L('বোনাস ক্রেডিট ('+y+')','Bonus credit ('+y+')'),c.cv)+fl('cx',L('ক্রেডিটের মেয়াদ (দিন, ০=নেই)','Credit valid (days, 0 = none)'),c.cx);
  h+='</div><div class="box"><b>'+L('শর্ত ও নিয়ম (Terms & Conditions)','Terms & conditions')+'</b><div class="mute" style="font-size:12px;margin:4px 0">'+L('নতুন কাস্টমার যোগ করার আগে কাউন্টারে এই শর্ত দেখিয়ে সম্মতি নিতে হয়। খালি রাখলে স্বয়ংক্রিয় লেখা ব্যবহার হবে।','Shown to every new customer who must accept before joining. Leave empty for the automatic text.')+'</div><div class="mute" style="font-size:12px">বাংলা</div><textarea rows="7" style="width:100%" onchange="LOY.set(\'tb\',this.value)">'+esc(tcTxt(c,'bn'))+'</textarea><div class="mute" style="font-size:12px;margin-top:6px">English</div><textarea rows="7" style="width:100%" onchange="LOY.set(\'te\',this.value)">'+esc(tcTxt(c,'en'))+'</textarea></div>';
+ h+='<div class="box">'+tg('rf','🤝 '+L('বন্ধুকে ইনভাইট','Invite a friend'),L('রেফারে নতুন কাস্টমার প্রথম পেইড বিল করলে দুজনেই পয়েন্ট পায়','Both get points when a referred new customer pays the first bill'),+c.rf)+(+c.rf?fl('rfa',L('ইনভাইটকারীর পয়েন্ট','Inviter points'),c.rfa)+fl('rfb',L('নতুন বন্ধুর পয়েন্ট','Friend points'),c.rfb)+fl('rfm',L('একজন সর্বোচ্চ কতজন রেফার করে পয়েন্ট পাবে','Max referrals per customer'),c.rfm,1):'')+'</div><div class="box"><b>🔎 '+L('স্ক্যান / যাচাই','Scan / verify')+'</b><div class="mute" style="font-size:12px;margin:4px 0">'+L('কার্ডের বারকোড, ফোন নম্বর বা স্লিপের QR/বারকোড স্ক্যান করুন','Scan a card barcode, a phone number, or a receipt QR/barcode')+'</div><input autocomplete="off" placeholder="'+L('এখানে স্ক্যান করুন','Scan here')+'" style="width:100%" onchange="LOY.chk(this.value);this.value=\'\'"></div>';
  var ks=Object.keys(D.c).sort(function(a,b){return (D.c[b].u||0)-(D.c[a].u||0)});
  h+='<div class="box"><b>👥 '+L('কাস্টমার','Customers')+' ('+ks.length+')</b>'+(ks.length?ks.slice(0,30).map(function(k){var r=D.c[k],v=view(r);return '<div class="dl"><span>'+esc(r.n||(k.charAt(0)=='p'?k.slice(2):'Gmail'))+'</span><span class="mute">⭐ '+v.pts+(v.cv>0?' · 🎁 '+$$(v.cv):'')+' · 📅 '+v.ds.length+'/'+c.cd+' <button onclick="LOY.card(\''+esc(k)+'\')">🖨</button></span></div>'}).join(''):'<div class="mute" style="padding:8px 0">'+L('এখনও কেউ নেই','No customers yet')+'</div>')+'</div>';
  return h}
@@ -3005,7 +3025,7 @@ function onRefund(s,rf){try{if(!on()||!s||!s.loy||!(+s.total>0))return;var r=D.c
  var b=Math.min(r.pts||0,Math.floor((s.loy.e||0)*f)),back=Math.floor((s.loy.pu||0)*f);r.pts=Math.max(0,(+r.pts||0)-b)+back;r.life=Math.max(0,(+r.life||0)-b);
  var cb=rnd2((s.loy.cu||0)*f);if(cb>0){r.cr=(r.cr||[]).concat([{v:cb,x:+cfg().cx>0?now()+cfg().cx*864e5:0,t:now()}])}
  r.u=now();lsv();push();pub(r.k)}catch(e){}}
-window.LOY={card:card,linkPh:linkPh,onRefund:onRefund,scan:scan,row:row,red:red,onSale:onSale,fromOrder:fromOrder,setPh:setPh,clr:clr,tc:tc,tcShow:tcShow,tgl:tgl,page:page,set:set,in:inn,pubCfg:pubCfg,reset:reset,_d:D};
+window.LOY={go:go,chk:chk,fld:fld,pickK:pickK,card:card,linkPh:linkPh,onRefund:onRefund,scan:scan,row:row,red:red,onSale:onSale,fromOrder:fromOrder,setPh:setPh,clr:clr,tc:tc,tcShow:tcShow,tgl:tgl,page:page,set:set,in:inn,pubCfg:pubCfg,reset:reset,_d:D};
 })();
 </script>
 <!-- ===== MUSAFIR DESKTOP POS END ===== -->
@@ -3023,7 +3043,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=22;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=23;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}

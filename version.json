@@ -19,6 +19,10 @@
         {
           "bn": "রিওয়ার্ড পেজ (ধাপে ধাপে অগ্রগতি), নেভিগেশনে মেনুর জায়গায় রিওয়ার্ড, ফোন কাস্টমারের জন্য কার্ড কোড পাসওয়ার্ড",
           "en": "Rewards page with step progress, Rewards tab replaces Menu, card code as password for phone customers"
+        },
+        {
+          "bn": "বন্ধুকে ইনভাইট (দুজনেই পয়েন্ট), কাস্টমার খোঁজা ও স্ক্যান, স্লিপের QR/বারকোড যাচাই",
+          "en": "Invite a friend (both earn points), customer search & scan, receipt QR/barcode verification"
         }
       ]
     },
@@ -310,6 +314,6 @@
       ]
     }
   ],
-  "build": 22,
+  "build": 23,
   "built": "30 Nov 2026"
 }
