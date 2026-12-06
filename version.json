@@ -1,8 +1,19 @@
 {
-  "release": 13,
-  "name": "P13",
-  "notes": "P13: cinematic QR menu style (optional, setting).",
+  "release": 14,
+  "name": "P14",
+  "notes": "P14: loyalty points & monthly check-in (optional, setting).",
   "history": [
+    {
+      "release": 14,
+      "name": "P14",
+      "date": "2026-12-06",
+      "features": [
+        {
+          "bn": "লয়্যালটি: পয়েন্ট, মাসিক চেক-ইন ক্রেডিট, পেমেন্টে ব্যবহার, QR মেনুতে দেখা (সেটিংসে অন/অফ)",
+          "en": "Loyalty: points, monthly check-in credit, use at payment, shown in the QR menu (on/off in settings)"
+        }
+      ]
+    },
     {
       "release": 13,
       "name": "P13",
@@ -291,6 +302,6 @@
       ]
     }
   ],
-  "build":19,
+  "build": 20,
   "built": "30 Nov 2026"
 }
