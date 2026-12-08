@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /order.html
+Disallow: /admin.html
+
+Sitemap: https://musafirpos.pages.dev/sitemap.xml
