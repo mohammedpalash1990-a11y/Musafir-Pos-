@@ -2180,6 +2180,16 @@ function onSales(snap){var l=snap.docs.map(function(x){return x.data()});
  lsave();bgRender() }  var _rl=null;function onErr(){sy('err');if(_rl)return;_rl=setTimeout(function(){_rl=null;if(!CU||!window.FB)return;try{FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}},6000)}
 
 setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!document.hidden){try{FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}}},15000);
+/* P14 quiet sync: when the device is idle (no cart, no open sheet, no typing), re-attach live listeners every 10 min
+   and once when the tab becomes visible again. Only restarts the listeners; never reloads the page, never touches the cart. */
+(function(){
+ function idle(){try{if(!relOn(14))return false;if(cnt()>0)return false;if(document.querySelector('.ov.show'))return false;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(window.pp&&window.pp.open)return false;return true}catch(e){return false}}
+ function resync(){if(!CU||!window.FB||!ready||navigator.onLine===false||document.hidden||!idle())return;try{FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}}
+ setInterval(resync,600000);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(resync,1500)});
+ window.addEventListener('online',function(){setTimeout(resync,1500)});
+})();
+
 
 function startAuth(){FB.watch(function(u){FB.stop();
  if(!u){CU=null;ready=false;upl=false;showLogin();return}
@@ -3053,7 +3063,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=37;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=38;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),nwOk=false;try{var ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,nw=d.nw||{};nwOk=+nw.rel>0&&+nw.at>0&&ct>=+nw.at;window.NWREL=nwOk?Math.min(+nw.rel,window.APP_REL||1):0}catch(e){window.NWREL=0}if(nwOk)on=true;var ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}
