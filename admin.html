@@ -473,6 +473,10 @@ const run=async f=>{try{await f();draw();toast('Saved')}catch(e){toast('Failed: 
 const saveCfg=async p=>{cfg=Object.assign({},cfg,p);await setDoc(doc(db,'appcfg','main'),cfg)};
 window.go=p=>{if(pg===p){draw();return}pg=p;if(p=='ov')window.__anim=1;window.__pageMotion=1;draw();scrollTo(0,0)};window.sb=()=>{document.documentElement.classList.remove('aopen');$('#side').classList.remove('open');$('#scrim').classList.remove('on')};
 window.fl=f=>{flt=f;lim=25;draw()};window.hfl=f=>{hf=f;draw()};window.pf=k=>{flt='plan_'+k;pg='acc';draw()};window.more=()=>{lim+=25;const all=rows.map(r=>({r,s:stOf(r)}));$('#list').innerHTML=listH(all)};window.sq=v=>{q=v;lim=25;const all=rows.map(r=>({r,s:stOf(r)}));$('#list').innerHTML=listH(all)};window.reload=load;
+/* quiet refresh: reloads data every 5 min and when the tab becomes visible, only while idle (no typing, no open dialog) */
+(function(){let busy=0;const idle=()=>{try{if(document.hidden||busy)return false;const f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return false;if(document.querySelector('dialog[open],.ov.show,.modal.show,.mdl.show'))return false;return rows.length>0}catch(e){return false}};
+ const go=async()=>{if(!idle())return;busy=1;try{await load()}catch(e){}busy=0};
+ setInterval(go,300000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(go,1500)})})();
 async function chg(id,patch,what){const r=rows.find(x=>x.id==id),s=r.sub,h=((s&&s.hist)||[]).slice(-9),
   f=s&&s.exp?{exp:+s.exp,st:s.st||'active',plan:s.plan||''}:null,to={exp:'exp' in patch?patch.exp:(f?f.exp:0),st:'st' in patch?patch.st:(f?f.st:'active'),plan:'plan' in patch?patch.plan:(f?f.plan:'')};
  h.push({t:Date.now(),w:what,f,to});await put(id,Object.assign({},patch,{hist:h}))}
