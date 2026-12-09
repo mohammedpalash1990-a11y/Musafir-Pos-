@@ -1757,7 +1757,7 @@ function setPages(){var a=[['sub','🔑',L('সাবস্ক্রিপশন
  if(MART)a.push(['bc','▌▌',L('বারকোড ও লেবেল','Barcode & labels'),vBcPage]);
  if(S.country=='SA')a.push(['zat','🧾','ZATCA',zatcaBox]);
  a.push(['rc','🖨',L('রসিদ ও দিনের হিসাব','Receipt & daily accounts'),function(){return rcBox()+accBox()}]);
- a.push(['acct','☁️',L('ব্যাকআপ, ভ্যাট ও লগইন','Backup, VAT & login'),function(){return (relOn(5)?'':verBox())+(S.country=='SA'?'':otpBox())+vSet0()+rpBox()+bkBox()+cntBox()}]);if(relOn(5))a.push(['app','⬆️',L('অ্যাপ আপডেট','App update'),appPage]);if(window.LOY&&relOn(14)){a=a.filter(function(x){return x[0]!='q_x'});a.push(['loy','⭐',L('লয়্যালটি ও রিওয়ার্ড','Loyalty & rewards'),function(){return LOY.page()}])}return a}
+ a.push(['acct','☁️',L('ব্যাকআপ, ভ্যাট ও লগইন','Backup, VAT & login'),function(){return (relOn(5)?'':verBox())+(S.country=='SA'?'':otpBox())+vSet0()+rpBox()+bkBox()+cntBox()}]);if(relOn(5))a.push(['app','⬆️',L('অ্যাপ আপডেট','App update'),appPage]);if(window.LOY&&relOn(14)){a=a.filter(function(x){return x[0]!='q_x'});a.push(['loy','⭐',L('লয়্যালটি ও রিওয়ার্ড','Loyalty & rewards'),function(){return LOY.page()}])}if(window.SF&&relOn(14))a.push(['sf','🛟',L('ডেটা সুরক্ষা ও ব্যাকআপ','Data safety & backup'),SF.page]);return a}
 function qStub(t){return '<div id="qpin" data-t="'+t+'"><div class="mute" style="padding:24px;text-align:center">…</div></div>'}
 function setGo(k){window.SETPG=k;render();scrollTo(0,0);if(/^q_[shbpxd]$/.test(k)&&window.qrOpenSet)setTimeout(function(){qrOpenSet(k.slice(2))},60)}
 function subShort(){if(!SUB||SUB.st=='legacy')return '';var st=subState();if(+SUB.exp>=4102444800000)return L('লাইফটাইম','Lifetime');var ds=SUB.exp?new Date(+SUB.exp).toISOString().slice(0,10):'';return (SUB.st=='trial'?L('ট্রায়াল','Trial')+' · ':'')+L('মেয়াদ ','Valid until ')+ds+(st.d!==undefined?' ('+st.d+L(' দিন',' days')+')':'')}
@@ -2194,6 +2194,59 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
  setInterval(bar,20000);setTimeout(bar,4000);
  window.autoBk=function(){try{if(!H.length)return;backup();localStorage.setItem('pos_abk',String(Date.now()))}catch(e){}};
  setInterval(function(){try{var t=+localStorage.getItem('pos_abk')||0;if(Date.now()-t>864e5&&H.length&&!document.hidden&&!document.querySelector('.ov.show'))window.autoBk()}catch(e){}},600000);
+})();
+/* P14 data safety page: device snapshots (IndexedDB), optional backup folder, restore from snapshot/file, retry sync, usage estimate.
+   Only added to Settings for P14 (relOn(14)); P12/P13 untouched. Backups are extra copies and never change sales data. */
+(function(){
+ var KEEP=12,COOL=30*60*1000,last={},dirH=null,dbp=null;
+ function pad(n){return(n<10?'0':'')+n}
+ function stamp(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'_'+pad(d.getHours())+'-'+pad(d.getMinutes())+'-'+pad(d.getSeconds())}
+ function dk(d){return stamp(d).slice(0,10)}
+ function when(t){var d=new Date(t);return dk(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+ function pn(){var n=0;try{H.forEach(function(x){if(x&&x.pn)n++})}catch(e){}return n}
+ function idb(){if(dbp)return dbp;dbp=new Promise(function(ok,no){try{var r=indexedDB.open('musafir_safety',1);r.onupgradeneeded=function(){var d=r.result;d.createObjectStore('snaps',{keyPath:'at'});d.createObjectStore('kv')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}});return dbp}
+ function tx(st,mode,fn){return idb().then(function(db){return new Promise(function(ok,no){var t=db.transaction(st,mode),o=fn(t.objectStore(st));t.oncomplete=function(){ok(o&&o.result)};t.onerror=function(){no(t.error)}})})}
+ function snap(reason){return{app:'MUSAFIR',v:1,reason:reason,at:Date.now(),S:S,P:P,H:H.map(function(x){var c=Object.assign({},x);delete c.lc;return c})}}
+ function ringAdd(s){return tx('snaps','readwrite',function(o){o.put(JSON.parse(JSON.stringify(s)))}).then(function(){return tx('snaps','readonly',function(o){return o.getAllKeys()})}).then(function(k){k=(k||[]).sort(function(a,b){return b-a}).slice(KEEP);if(!k.length)return;return tx('snaps','readwrite',function(o){k.forEach(function(x){o.delete(x)})})}).catch(function(){})}
+ function ringList(){return tx('snaps','readonly',function(o){return o.getAll()}).then(function(a){return(a||[]).sort(function(x,y){return y.at-x.at})}).catch(function(){return[]})}
+ function loadDir(){return tx('kv','readonly',function(o){return o.get('dir')}).then(function(h){dirH=h||null}).catch(function(){})}
+ function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+ function toFolder(name,blob){if(!dirH)return Promise.reject();var o={mode:'readwrite'};return Promise.resolve(dirH.queryPermission?dirH.queryPermission(o):'granted').then(function(p){return p==='granted'?p:(dirH.requestPermission?dirH.requestPermission(o):p)}).then(function(p){if(p!=='granted')throw 0;return dirH.getDirectoryHandle('Musafir-Backups',{create:true})}).then(function(d){return d.getDirectoryHandle(dk(),{create:true})}).then(function(d){return d.getFileHandle(name,{create:true})}).then(function(f){return f.createWritable()}).then(function(w){return w.write(blob).then(function(){return w.close()})})}
+ function save(name,blob){return toFolder(name,blob).catch(function(){dl(name,blob)})}
+ function bk(reason,force){if(!H.length&&!P.length)return Promise.resolve(false);var n=Date.now();if(!force&&last[reason]&&n-last[reason]<COOL)return Promise.resolve(false);last[reason]=n;
+  var s=snap(reason);ringAdd(s);try{localStorage.setItem('pos_abk',String(n));localStorage.setItem('pos_bk',String(n));localStorage.setItem('pos_sfr',reason)}catch(e){}
+  var f=Object.assign({},s,{t:n,IMG:IMG});delete f.reason;return save('musafir-pos-backup-'+stamp()+'-'+reason+'.json',new Blob([JSON.stringify(f)],{type:'application/json'})).then(function(){sfPaint();return true})}
+ function sfPaint(){try{if(window.SETPG==='sf'&&document.getElementById('sfsn'))render()}catch(e){}}
+ function pick(){if(!window.showDirectoryPicker)return;window.showDirectoryPicker({mode:'readwrite'}).then(function(h){dirH=h;return tx('kv','readwrite',function(o){o.put(h,'dir')})}).then(function(){toast(L('ব্যাকআপ ফোল্ডার ঠিক হয়েছে','Backup folder set'));render()}).catch(function(){})}
+ function apply(d){if(!d||!d.P||!d.H){toast(L('ফাইলটি ঠিক নয়','Invalid file'));return}
+  ask(L('বর্তমান ডেটা এই ব্যাকআপ দিয়ে বদলে যাবে। চালিয়ে যাবেন?','Current data will be replaced by this backup. Continue?'),function(){ringAdd(snap('before-restore'));S=d.S||S;P=d.P;H=d.H;if(d.IMG)IMG=d.IMG;lsave();if(CU){ready=true;push();H.forEach(cSale)}render();toast(L('ফেরানো হয়েছে','Restored'))},L('হ্যাঁ, ফেরান','Yes, restore'))}
+ function rsSnap(at){ringList().then(function(l){apply(l.filter(function(x){return x.at===+at})[0])})}
+ function dlSnap(at){ringList().then(function(l){var s=l.filter(function(x){return x.at===+at})[0];if(s)dl('musafir-pos-snapshot-'+stamp(new Date(s.at))+'-'+s.reason+'.json',new Blob([JSON.stringify(s)],{type:'application/json'}))})}
+ function rsFile(){var i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{apply(JSON.parse(r.result))}catch(e){toast(L('ফাইল পড়া যায়নি','Could not read file'))}};r.readAsText(f)};i.click()}
+ function retry(){if(!CU||!window.FB||navigator.onLine===false){toast(L('নেট বা লগইন নেই, সিঙ্ক হবে না','Offline or logged out'));return}
+  try{push();H.forEach(function(x){if(x&&x.pn)cSale(x)});FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}toast(L('সিঙ্ক চেষ্টা চলছে','Retrying sync'))}
+ var RS={manual:['হাতে','Manual'],daily:['দৈনিক','Daily'],close:['সেশন শেষ','Session end'],'near-limit':['লিমিটের কাছে','Near limit'],unsynced:['সিঙ্ক বাকি','Unsynced'],'sync-shrink':['সিঙ্কে ডেটা কমেছে','Sync shrink'],'before-restore':['ফেরানোর আগে','Before restore']};
+ function rl(r){var x=RS[r];return x?L(x[0],x[1]):r}
+ function page(){var q=window.__ux?window.__ux():{r:0,w:0},t=+localStorage.getItem('pos_abk')||0,n=pn(),rs=localStorage.getItem('pos_sfr')||'';
+  setTimeout(function(){ringList().then(function(l){var e=document.getElementById('sfsn');if(!e)return;e.innerHTML=l.map(function(s){return'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line,#eee)"><div style="min-width:0"><b>'+when(s.at)+'</b><div class="mute" style="font-size:12px">'+esc(rl(s.reason))+' · '+(s.H||[]).length+' '+L('বিক্রি','sales')+'</div></div><div style="display:flex;gap:6px"><button onclick="SF.dl('+s.at+')">'+L('ডাউনলোড','Download')+'</button><button onclick="SF.rs('+s.at+')">'+L('ফেরান','Restore')+'</button></div></div>'}).join('')||'<div class="mute" style="text-align:center;padding:18px">'+L('এখনো কোনো স্ন্যাপশট নেই','No snapshots yet')+'</div>'})},0);
+  return'<div class="box"><div class="hd"><b>'+L('ডেটা সুরক্ষা','Data safety')+'</b></div><div class="mute" style="font-size:13px;line-height:1.7">'
+  +L('আনুমানিক আজকের লেখা: ','Estimated writes today: ')+q.w+' / 20000<br>'+L('আনুমানিক আজকের পড়া: ','Estimated reads today: ')+q.r+' / 50000<br>'
+  +L('সিঙ্ক বাকি: ','Waiting to sync: ')+n+'<br>'+L('সর্বশেষ ব্যাকআপ: ','Last backup: ')+(t?when(t)+(rs?' ('+esc(rl(rs))+')':''):'-')+'<br>'
+  +L('ব্যাকআপ ফোল্ডার: ','Backup folder: ')+(dirH?esc(dirH.name):'Downloads')+'</div></div>'
+  +'<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="pri" onclick="SF.now()">'+L('এখনই ব্যাকআপ','Backup now')+'</button>'+(window.showDirectoryPicker?'<button onclick="SF.dir()">'+L('ফোল্ডার বাছুন','Choose folder')+'</button>':'')+'<button onclick="SF.file()">'+L('ফাইল থেকে ফিরিয়ে আনুন','Restore from file')+'</button><button onclick="SF.sync()">'+L('এখনই সিঙ্ক চেষ্টা','Retry sync')+'</button></div>'
+  +'<div class="box"><div class="hd"><b>'+L('ডিভাইসের স্ন্যাপশট','Device snapshots')+'</b></div><div id="sfsn"></div></div>'}
+ window.SF={page:page,now:function(){bk('manual',true)},dir:pick,file:rsFile,rs:rsSnap,dl:dlSnap,sync:retry,bk:bk};
+ /* daily/session-end backups now also keep a device snapshot and use the chosen folder */
+ var _ab=window.autoBk;window.autoBk=function(){try{if(!relOn(14))return _ab&&_ab();if(!H.length)return;bk('daily',true)}catch(e){}};
+ /* guard: cloud snapshot much smaller than local sales -> keep a copy first (original sync code is not changed) */
+ var _os=window.onSales;if(_os)window.onSales=function(sn){try{if(relOn(14)&&sn&&!(sn.metadata&&sn.metadata.fromCache)&&H.length>=5&&sn.docs.length<H.length*0.5)bk('sync-shrink',true)}catch(e){}return _os.apply(this,arguments)};
+ /* periodic checks (no Firestore reads): near the daily limit, or sales stuck unsynced */
+ var nl=0;setInterval(function(){try{if(!relOn(14)||document.hidden)return;var q=window.__ux?window.__ux():null,pc=q?Math.max(q.r/50000,q.w/20000):0,od=0;H.forEach(function(x){if(x&&x.pn&&Date.now()-x.t>10*60*1000)od=1});
+  if(pc>=.8&&nl!==q.d){nl=q.d;bk('near-limit',true)}else if(od)bk('unsynced')}catch(e){}},5*60*1000);
+ /* local data vanished (cleared browser) while a snapshot exists: offer to restore */
+ function meta(){try{if(H.length>=5||P.length>=5)localStorage.setItem('pos_sfm',JSON.stringify({s:H.length,p:P.length}))}catch(e){}}
+ setInterval(meta,5*60*1000);
+ loadDir().then(function(){setTimeout(function(){try{if(!relOn(14))return;var m=JSON.parse(localStorage.getItem('pos_sfm')||'null');if(m&&(m.s>=5||m.p>=5)&&!H.length&&!P.length){ringList().then(function(l){if(!l.length)return;var b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px;background:#b42318;color:#fff;font-weight:700;text-align:center';b.innerHTML=esc(L('ডেটা পাওয়া যাচ্ছে না। সর্বশেষ ব্যাকআপ ফিরিয়ে আনবেন?','Local data is missing. Restore the latest backup?'))+' <button id="sfy">'+L('ফেরান','Restore')+'</button> <button id="sfn">×</button>';document.body.appendChild(b);document.getElementById('sfy').onclick=function(){b.remove();apply(l[0])};document.getElementById('sfn').onclick=function(){b.remove()}})}else meta()}catch(e){}},5000)});
 })();
 /* P14 quiet sync: when the device is idle (no cart, no open sheet, no typing), re-attach live listeners every 10 min
    and once when the tab becomes visible again. Only restarts the listeners; never reloads the page, never touches the cart. */
@@ -3086,7 +3139,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=45;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=46;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),nwOk=false;try{var ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,rr=+(d.run&&d.run.rel)||0;nwOk=rr>0&&ct>0&&Date.now()-ct<12096e5;window.NWREL=nwOk?Math.min(rr,window.APP_REL||1):0}catch(e){window.NWREL=0}if(nwOk)on=true;var ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}
