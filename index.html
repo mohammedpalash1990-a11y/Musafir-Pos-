@@ -2461,7 +2461,13 @@ if(!/PASTE/.test(window.FIREBASE_CONFIG.apiKey)){
  const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),functions=getFunctions(app,'me-central1'),db=(function(){try{return initializeFirestore(app,{experimentalAutoDetectLongPolling:true,localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),experimentalForceLongPolling:true})}catch(e){return getFirestore(app)}})();let un=[];
  const SX=c=>window.SHOPK?c+'_'+window.SHOPK:c;
  const ref=(c,i)=>doc(db,'users',auth.currentUser.uid,SX(c),i);
- window.FB={
+const UXK='pos_ux',UXD=(function(){try{var k='pos_dvid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem(k,v)}return v}catch(e){return 'x'}})();
+ const qDay=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+ let UX=(function(){try{var o=JSON.parse(localStorage.getItem(UXK));if(o&&o.d===qDay())return o}catch(e){}return{d:qDay(),r:0,w:0}})(),uxT=0;
+ const uxOn=()=>{try{return relOn(14)}catch(e){return false}};
+ const uxAdd=(k,n)=>{if(!uxOn()||!n)return;const d=qDay();if(UX.d!==d)UX={d:d,r:0,w:0};UX[k]+=n;if(!uxT)uxT=setTimeout(()=>{uxT=0;try{localStorage.setItem(UXK,JSON.stringify(UX))}catch(e){}},4000)};
+ window.__ux=()=>{const d=qDay();if(UX.d!==d)UX={d:d,r:0,w:0};return{dv:UXD,d:UX.d,r:UX.r,w:UX.w}};
+  window.FB={
   watch:cb=>onAuthStateChanged(auth,cb),
   login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
   signup:(e,p)=>createUserWithEmailAndPassword(auth,e,p),
@@ -2469,12 +2475,12 @@ if(!/PASTE/.test(window.FIREBASE_CONFIG.apiKey)){
   verify:async p=>{const u=auth.currentUser;if(!u||!u.email)throw {code:'nouser'};await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,p))},
   stop:()=>{un.forEach(f=>f());un=[]},
   out:()=>{window.FB.stop();return signOut(auth)},
-  set:(c,i,d)=>setDoc(ref(c,i),JSON.parse(JSON.stringify(d))),
-  del:(c,i)=>deleteDoc(ref(c,i)),
-  pub:c=>getDoc(doc(db,'receipts',c)).then(s=>s.exists()?s.data():null),
-  setPub:(c,d)=>setDoc(doc(db,'receipts',c),JSON.parse(JSON.stringify(d))),
-  delPub:c=>deleteDoc(doc(db,'receipts',c)),
-  listen:(c,cb,er)=>un.push(onSnapshot(collection(db,'users',auth.currentUser.uid,SX(c)),cb,er)),
+  set:(c,i,d)=>{uxAdd('w',1);return setDoc(ref(c,i),JSON.parse(JSON.stringify(d)))},
+  del:(c,i)=>{uxAdd('w',1);return deleteDoc(ref(c,i))},
+  pub:c=>(uxAdd('r',1),getDoc(doc(db,'receipts',c))).then(s=>s.exists()?s.data():null),
+  setPub:(c,d)=>(uxAdd('w',1),setDoc(doc(db,'receipts',c),JSON.parse(JSON.stringify(d)))),
+  delPub:c=>(uxAdd('w',1),deleteDoc(doc(db,'receipts',c))),
+  listen:(c,cb,er)=>un.push(onSnapshot(collection(db,'users',auth.currentUser.uid,SX(c)),sn=>{try{if(!sn.metadata.fromCache)uxAdd('r',sn.docChanges().length)}catch(e){}cb(sn)},er)),
   call:(name,data)=>httpsCallable(functions,name)(data).then(result=>result.data)
  };
 }
@@ -3080,7 +3086,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=44;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=45;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),nwOk=false;try{var ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,rr=+(d.run&&d.run.rel)||0;nwOk=rr>0&&ct>0&&Date.now()-ct<12096e5;window.NWREL=nwOk?Math.min(rr,window.APP_REL||1):0}catch(e){window.NWREL=0}if(nwOk)on=true;var ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}
@@ -3254,7 +3260,7 @@ window.qrPub=async f=>{if(!uid||!CU||window.SHOPK)return;const ir=(function(){tr
   if(f)toast(L3('মেনু ও সেটিংস প্রকাশ হয়েছে ('+it.length+'টি পণ্য)','Menu and settings published ('+it.length+' items)'))}catch(e){if(f)toast(L3('প্রকাশ হয়নি: নেট/Rules দেখুন','Not published: check connection/rules'))}};
 setInterval(()=>{try{qrPub(0)}catch(e){}},120000);
 let unS=null,ownSig='';
-async function ownSync(){try{const u=auth.currentUser;if(!u)return;const mt=(window.SHOPK||'')==='mart',nm=(window.S&&S.shop)||'';let n=0,ls=0;try{n=(typeof P!='undefined'&&P.length)||0;(typeof H!='undefined'?H:[]).forEach(x=>{if(x&&x.t>ls)ls=x.t})}catch(e){}const lg=(window.S&&S.lang)||'',kd=mt?'mart':(typeof kindNow=='function'?kindNow():''),sg=u.uid+'|'+(u.email||'')+'|'+mt+'|'+nm+'|'+n+'|'+ls+'|'+lg+'|'+kd;if(sg===ownSig)return;const d={email:u.email||'',t:Date.now(),v:(typeof APP_V!='undefined'?String(APP_V):''),lang:lg,kind:kd};d[mt?'mart':'shop']=nm;d[mt?'mn':'n']=n;d[mt?'mls':'ls']=ls;await setDoc(doc(db,'owners',u.uid),d,{merge:true});ownSig=sg}catch(e){}}
+async function ownSync(){try{const u=auth.currentUser;if(!u)return;const mt=(window.SHOPK||'')==='mart',nm=(window.S&&S.shop)||'';let n=0,ls=0;try{n=(typeof P!='undefined'&&P.length)||0;(typeof H!='undefined'?H:[]).forEach(x=>{if(x&&x.t>ls)ls=x.t})}catch(e){}const lg=(window.S&&S.lang)||'',kd=mt?'mart':(typeof kindNow=='function'?kindNow():''),sg=u.uid+'|'+(u.email||'')+'|'+mt+'|'+nm+'|'+n+'|'+ls+'|'+lg+'|'+kd;let ux=null;try{if(window.__ux&&relOn(14)){const q=window.__ux(),pc=Math.max(q.r/50000,q.w/20000);if(pc>=.7){let pn=0;try{(typeof H!='undefined'?H:[]).forEach(x=>{if(x&&x.pn)pn++})}catch(e){}let bk=0;try{bk=+localStorage.getItem('pos_abk')||0}catch(e){}ux={dv:q.dv,d:q.d,r:q.r,w:q.w,pn:pn,bk:bk,t:Date.now()};sg+='|ux'+q.d+Math.floor(pc*20)+'|'+Math.min(pn,1)}}}catch(e){}if(sg===ownSig)return;const d={email:u.email||'',t:Date.now(),v:(typeof APP_V!='undefined'?String(APP_V):''),lang:lg,kind:kd};d[mt?'mart':'shop']=nm;d[mt?'mn':'n']=n;d[mt?'mls':'ls']=ls;if(ux)d.ux={[ux.dv]:ux};await setDoc(doc(db,'owners',u.uid),d,{merge:true});ownSig=sg}catch(e){}}
 setInterval(ownSync,30000);
 
 function subWatch(u){if(unS){try{unS()}catch(e){}unS=null}
