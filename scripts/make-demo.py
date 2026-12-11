@@ -17,6 +17,7 @@ out=src
 # 1. replace the shop-switch storage script (line with SHOPK) by the demo namespace script
 out,n=re.subn(r'<script>\(function\(\)\{var K=\'\';try\{K=localStorage\.getItem\(\'pos_shop\'\).*?\)\(\)</script>',lambda _:ns,out,count=1,flags=re.S)
 if n!=1: sys.exit('namespace script not found')
+out=out.replace('<head>','<head><script>window.DEMO=true</script>',1)
 # 2. noindex + title
 out=out.replace('<head>','<head><meta name="robots" content="noindex">',1)
 out=re.sub(r'<title>.*?</title>','<title>Musafir POS · Demo</title>',out,count=1)
