@@ -17,7 +17,8 @@ out=src
 # 1. replace the shop-switch storage script (line with SHOPK) by the demo namespace script
 out,n=re.subn(r'<script>\(function\(\)\{var K=\'\';try\{K=localStorage\.getItem\(\'pos_shop\'\).*?\)\(\)</script>',lambda _:ns,out,count=1,flags=re.S)
 if n!=1: sys.exit('namespace script not found')
-out=out.replace('<head>','<head><script>window.DEMO=true</script>',1)
+SHIM="<script>window.DEMO=true;(function(){function mk(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){var ok=true;try{window[n].getItem('x')}catch(e){ok=false}if(!ok){try{Object.defineProperty(window,n,{value:mk(),configurable:true})}catch(e){}}})})()</script>"
+out=out.replace('<head>','<head>'+SHIM,1)
 # 2. noindex + title
 out=out.replace('<head>','<head><meta name="robots" content="noindex">',1)
 out=re.sub(r'<title>.*?</title>','<title>Musafir POS · Demo</title>',out,count=1)
