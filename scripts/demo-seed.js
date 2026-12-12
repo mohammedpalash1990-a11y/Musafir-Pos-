@@ -21,4 +21,4 @@ function demoSeed(){try{if(localStorage.getItem('pos_p'))return}catch(e){}
  P=pl;H=hs;try{lsave()}catch(e){}}
 function demoReset(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('demo::')===0)localStorage.removeItem(k.slice(6))})}catch(e){}location.reload()}
 function demoBoot(){demoSeed();$('#lgn').classList.remove('show');CU=null;sy('off');render();
- var e=document.createElement('div');e.id='demob';e.innerHTML='<span>DEMO</span> '+'নমুনা ডেটা, যা খুশি চেপে দেখুন <button onclick="demoReset()">Reset</button>';document.body.appendChild(e)}
+ var e=document.createElement('div');e.id='demob';e.innerHTML='<span>DEMO</span> '+'নমুনা ডেটা, যা খুশি চেপে দেখুন <button onclick="demoReset()">Reset</button>';document.body.appendChild(e);try{demoCloud()}catch(x){}}

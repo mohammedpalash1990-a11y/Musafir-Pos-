@@ -2187,11 +2187,11 @@ function onSales(snap){var l=snap.docs.map(function(x){return x.data()});
 setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!document.hidden){try{FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}}},15000);
 /* data safety: red bar while sales are waiting to reach the cloud; automatic backup file once a day and after closing a session */
 (function(){
- function bar(){try{var n=0,old=0;H.forEach(function(x){if(x.pn){n++;if(Date.now()-x.t>120000)old++}});var b=document.getElementById('pendbar');
+ function bar(){try{var n=0,old=0;H.forEach(function(x){if(x.pn){n++;if(Date.now()-x.t>(window.DEMO?3000:120000))old++}});var b=document.getElementById('pendbar');
   if(!old){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='pendbar';b.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99998;padding:10px 14px;border-radius:14px;background:#b42318;color:#fff;font-size:13px;font-weight:700;text-align:center;box-shadow:0 4px 16px #0004';document.body.appendChild(b)}
   b.textContent=L('ক্লাউডে সেভ হচ্ছে না, '+n+'টি বিক্রি এই ডিভাইসে জমা আছে। নেট চালু রেখে পেজ খোলা রাখুন, ডেটা মুছবেন না।','Not saving to cloud: '+n+' sale(s) are kept on this device. Stay online, keep this page open and do not clear data.')}catch(e){}}
- setInterval(bar,20000);setTimeout(bar,4000);
+ setInterval(bar,20000);setTimeout(bar,4000);if(window.DEMO)window.__pendBar=bar;
  window.autoBk=function(){try{if(window.DEMO||!H.length)return;backup();localStorage.setItem('pos_abk',String(Date.now()))}catch(e){}};
  setInterval(function(){try{var t=+localStorage.getItem('pos_abk')||0;if(Date.now()-t>864e5&&H.length&&!document.hidden&&!document.querySelector('.ov.show'))window.autoBk()}catch(e){}},600000);
 })();
@@ -3140,7 +3140,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=49;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=50;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),nwOk=false;try{var ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,rr=+(d.run&&d.run.rel)||0;nwOk=rr>0&&ct>0&&Date.now()-ct<12096e5;window.NWREL=nwOk?Math.min(rr,window.APP_REL||1):0}catch(e){window.NWREL=0}if(nwOk)on=true;var ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}

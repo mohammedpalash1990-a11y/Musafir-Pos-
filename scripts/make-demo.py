@@ -30,7 +30,8 @@ out=out.replace('</head>',banner+'</head>',1) if banner else out
 rel=re.search(r'window\.APP_REL=(\d+)',src); relv=rel.group(1) if rel else '12'
 boot_hook="function boot(){demoBoot();return;"
 if 'function boot(){' not in out: sys.exit('boot() not found')
-out=out.replace('function boot(){',seed.rstrip()+"\nwindow.P3F=true;window.APP_REL=%s;\n"%relv+boot_hook,1)
+cloud=open('scripts/demo-cloud.js',encoding='utf-8').read()
+out=out.replace('function boot(){',seed.rstrip()+'\n'+cloud.rstrip()+"\nwindow.P3F=true;window.APP_REL=%s;\n"%relv+boot_hook,1)
 # 6. seed must switch the new release features on
 out=out.replace("S={shop:'Demo Cafe'","S={v2on:true,v2rel:%s,shop:'Demo Cafe'"%relv,1)
 open('demo.html','w',encoding='utf-8').write(out)
