@@ -2236,7 +2236,7 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
   +L('ব্যাকআপ ফোল্ডার: ','Backup folder: ')+(dirH?esc(dirH.name):'Downloads')+'</div></div>'
   +'<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="pri" onclick="SF.now()">'+L('এখনই ব্যাকআপ','Backup now')+'</button>'+(window.showDirectoryPicker?'<button onclick="SF.dir()">'+L('ফোল্ডার বাছুন','Choose folder')+'</button>':'')+'<button onclick="SF.file()">'+L('ফাইল থেকে ফিরিয়ে আনুন','Restore from file')+'</button><button onclick="SF.sync()">'+L('এখনই সিঙ্ক চেষ্টা','Retry sync')+'</button></div>'
   +'<div class="box"><div class="hd"><b>'+L('ডিভাইসের স্ন্যাপশট','Device snapshots')+'</b></div><div id="sfsn"></div></div>'}
- window.SF={page:page,now:function(){bk('manual',true)},dir:pick,file:rsFile,rs:rsSnap,dl:dlSnap,sync:retry,bk:bk};
+ window.SF={page:page,now:function(){bk('manual',true)},dir:pick,file:rsFile,rs:rsSnap,dl:dlSnap,sync:retry,bk:bk,heal:heal};
  /* daily/session-end backups now also keep a device snapshot and use the chosen folder */
  var _ab=window.autoBk;window.autoBk=function(){try{if(!relOn(14))return _ab&&_ab();if(!H.length)return;bk('daily',true)}catch(e){}};
  /* guard: cloud snapshot much smaller than local sales -> keep a copy first (original sync code is not changed) */
@@ -2244,6 +2244,14 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
  /* periodic checks (no Firestore reads): near the daily limit, or sales stuck unsynced */
  var nl=0;setInterval(function(){try{if(!relOn(14)||document.hidden)return;var q=window.__ux?window.__ux():null,pc=q?Math.max(q.r/50000,q.w/20000):0,od=0;H.forEach(function(x){if(x&&x.pn&&Date.now()-x.t>10*60*1000)od=1});
   if(pc>=.8&&nl!==q.d){nl=q.d;bk('near-limit',true)}else if(od)bk('unsynced')}catch(e){}},5*60*1000);
+ /* auto-heal: a sale that stays unsynced is re-sent quietly (only the stuck sales are written; waits grow so the daily limit is safe) */
+ var hz=0,hn=0;function heal(){try{if(!relOn(14)||document.hidden||!CU||!window.FB||navigator.onLine===false)return;
+  var st=H.filter(function(x){return x&&x.pn&&Date.now()-x.t>3*60*1000});if(!st.length){hn=0;return}
+  var gap=hn<3?3*60*1000:15*60*1000;if(Date.now()-hz<gap-1000)return;hz=Date.now();hn++;
+  st.slice(0,20).forEach(function(x){cSale(x)});FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}}
+ setInterval(heal,60*1000);window.addEventListener('online',function(){setTimeout(function(){hz=0;heal()},2500)});
+ /* ask the browser to keep this site's data (stops it being cleaned up when the disk is low) */
+ setTimeout(function(){try{if(relOn(14)&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}},5000);
  /* local data vanished (cleared browser) while a snapshot exists: offer to restore */
  function meta(){try{if(H.length>=5||P.length>=5)localStorage.setItem('pos_sfm',JSON.stringify({s:H.length,p:P.length}))}catch(e){}}
  setInterval(meta,5*60*1000);
@@ -3140,7 +3148,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=52;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=53;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),nwOk=false;try{var ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,rr=+(d.run&&d.run.rel)||0;nwOk=rr>0&&ct>0&&Date.now()-ct<12096e5;window.NWREL=nwOk?Math.min(rr,window.APP_REL||1):0}catch(e){window.NWREL=0}if(nwOk)on=true;var ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}
