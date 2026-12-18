@@ -767,7 +767,7 @@ function lsave(){try{localStorage.setItem('pos_v2c',JSON.stringify({on:S.v2on,re
 function save(){lsave();push()}
 function dusave(){lsave();push()}
 function push(){if(!CU||!ready)return;clearTimeout(tm);tm=setTimeout(function(){w(FB.set('pos','settings',S));w(FB.set('pos','products',{list:P}));w(FB.set('pos','due',{list:DU}))},400)}
-function cSale(s){if(!CU)return;if(!s.did&&s.u&&s.pc)s.did='s'+s.no+'_'+s.pc;var c=Object.assign({},s);delete c.pn;w(FB.set('sales',s.did||('s'+s.no),c).then(function(){if(s.pn){delete s.pn;try{lsave()}catch(e){}}}))}
+function cSale(s){if(!CU)return;if(!s.did&&s.u&&s.pc)s.did='s'+s.no+'_'+s.pc;var c=Object.assign({},s);delete c.pn;var sk=s.did||('s'+s.no);w(FB.set('sales',sk,c).then(function(){if(window.__se)delete window.__se[sk];if(s.pn){delete s.pn;try{lsave()}catch(e){}}},function(e){(window.__se=window.__se||{})[sk]={c:(e&&e.code)||'error',m:String(e&&e.message||e).slice(0,140),t:Date.now()};throw e}));if(s.pn)setTimeout(function(){if(s.pn&&!(window.__se&&window.__se[sk]))(window.__se=window.__se||{})[sk]={c:'no-reply',m:'server gave no answer in 30s',t:Date.now()}},30000)}
 function rqGet(){try{return JSON.parse(localStorage.getItem('pos_rq'))||[]}catch(e){return[]}}
 function rqSet(q){try{localStorage.setItem('pos_rq',JSON.stringify(q))}catch(e){}}
 function rpOn(){var r=S.rp||{};return !!(r.on&&r.url)}
@@ -2190,7 +2190,7 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
  function bar(){try{var n=0,old=0;H.forEach(function(x){if(x.pn){n++;if(Date.now()-x.t>(window.DEMO?3000:120000))old++}});var b=document.getElementById('pendbar');
   if(!old){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='pendbar';b.style.cssText='position:relative;padding:6px 12px;background:#b42318;color:#fff;font-size:13px;line-height:1.4;font-weight:700;text-align:center';document.body.insertBefore(b,document.body.firstChild)}
-  b.textContent=L('ক্লাউডে সেভ হচ্ছে না, '+n+'টি বিক্রি এই ডিভাইসে জমা আছে। নেট চালু রেখে পেজ খোলা রাখুন, ডেটা মুছবেন না।','Not saving to cloud: '+n+' sale(s) are kept on this device. Stay online, keep this page open and do not clear data.')+(window.__dgTxt?' ['+window.__dgTxt+']':'')}catch(e){}}
+  b.textContent=L('ক্লাউডে সেভ হচ্ছে না, '+n+'টি বিক্রি এই ডিভাইসে জমা আছে। নেট চালু রেখে পেজ খোলা রাখুন, ডেটা মুছবেন না।','Not saving to cloud: '+n+' sale(s) are kept on this device. Stay online, keep this page open and do not clear data.')+(window.__dgTxt?' ['+window.__dgTxt+']':'')+(window.__stkTxt?' — '+window.__stkTxt:'')}catch(e){}}
  setInterval(bar,20000);setTimeout(bar,4000);if(window.DEMO)window.__pendBar=bar;
  window.autoBk=function(){try{if(window.DEMO||!H.length)return;backup();localStorage.setItem('pos_abk',String(Date.now()))}catch(e){}};
  setInterval(function(){try{var t=+localStorage.getItem('pos_abk')||0;if(Date.now()-t>864e5&&H.length&&!document.hidden&&!document.querySelector('.ov.show'))window.autoBk()}catch(e){}},600000);
@@ -2219,11 +2219,30 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
   var f=Object.assign({},s,{t:n,IMG:IMG});delete f.reason;return save('musafir-pos-backup-'+stamp()+'-'+reason+'.json',new Blob([JSON.stringify(f)],{type:'application/json'})).then(function(){sfPaint();return true})}
  function sfPaint(){try{if(window.SETPG==='sf'&&document.getElementById('sfsn'))render()}catch(e){}}
  function pick(){if(!window.showDirectoryPicker)return;window.showDirectoryPicker({mode:'readwrite'}).then(function(h){dirH=h;return tx('kv','readwrite',function(o){o.put(h,'dir')})}).then(function(){toast(L('ব্যাকআপ ফোল্ডার ঠিক হয়েছে','Backup folder set'));render()}).catch(function(){})}
- function apply(d){if(!d||!d.P||!d.H){toast(L('ফাইলটি ঠিক নয়','Invalid file'));return}
+ function apply(d){if(d&&d.sale&&!d.P){var q=d.sale;if(H.some(function(x){return x&&x.t===q.t})){toast(L('এই বিক্রি আগেই আছে','This sale is already here'));return}ask(L('আটকে থাকা এই বিক্রিটি যোগ হবে (আর কিছু বদলাবে না)।','This stuck sale will be added (nothing else changes).'),function(){var c=Object.assign({},q),m=H.reduce(function(a,x){return Math.max(a,x.no)},1000);if(H.some(function(x){return x.no===c.no}))c.no=m+1;if(CU){c.pn=1;c.u=1}else c.lc=true;H.push(c);H.sort(function(a,b){return a.no-b.no});lsave();if(CU)cSale(c);render();toast(L('যোগ হয়েছে','Added'))},L('হ্যাঁ, যোগ করুন','Yes, add'));return}if(!d||!d.P||!d.H){toast(L('ফাইলটি ঠিক নয়','Invalid file'));return}
   ask(L('বর্তমান ডেটা এই ব্যাকআপ দিয়ে বদলে যাবে। চালিয়ে যাবেন?','Current data will be replaced by this backup. Continue?'),function(){ringAdd(snap('before-restore'));S=d.S||S;P=d.P;H=d.H;if(d.IMG)IMG=d.IMG;lsave();if(CU){ready=true;push();H.forEach(cSale)}render();toast(L('ফেরানো হয়েছে','Restored'))},L('হ্যাঁ, ফেরান','Yes, restore'))}
  function rsSnap(at){ringList().then(function(l){apply(l.filter(function(x){return x.at===+at})[0])})}
  function dlSnap(at){ringList().then(function(l){var s=l.filter(function(x){return x.at===+at})[0];if(s)dl('musafir-pos-snapshot-'+stamp(new Date(s.at))+'-'+s.reason+'.json',new Blob([JSON.stringify(s)],{type:'application/json'}))})}
  function rsFile(){var i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{apply(JSON.parse(r.result))}catch(e){toast(L('ফাইল পড়া যায়নি','Could not read file'))}};r.readAsText(f)};i.click()}
+
+ /* every sale that stays unsynced gets its own backup file (saved to the device automatically, named with date, order no. and product names) */
+ var SK='pos_stk';
+ function skGet(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}}
+ function skSet(o){try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}}
+ function itx(x){return(x.items||[]).map(function(i){return(i.name||i.bn||'?')+' x'+(i.qty||1)}).join(', ')}
+ function dts(t){var d=new Date(t);return dk(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+ function fnm(x){var d=new Date(x.t),f=itx(x).replace(/[^A-Za-z0-9 ]+/g,' ').trim().split(/\s+/).slice(0,3).join('-');return 'stuck-sale-'+dk(d)+'_'+pad(d.getHours())+'-'+pad(d.getMinutes())+'-no'+x.no+(f?'-'+f:'')+'.json'}
+ function skBlob(x){var k=x.did||('s'+x.no);return new Blob([JSON.stringify({summary:'Stuck sale #'+x.no+' | '+dts(x.t)+' | '+itx(x)+' | total '+x.total,reason:(window.__se||{})[k]||window.__dgTxt||'',shop:S.shop,sale:x},null,1)],{type:'application/json'})}
+ var skQ=[],skB=0;function skNext(){if(skB||!skQ.length)return;skB=1;var j=skQ.shift();save(j.n,j.b).catch(function(){}).then(function(){setTimeout(function(){skB=0;skNext()},1200)})}
+ function stkRun(){try{if(!relOn(14))return;var rec=skGet(),ch=0,tx=[];
+  H.forEach(function(x){if(!x||!x.pn||Date.now()-x.t<3*60*1000)return;var k='t'+x.t,e=(window.__se||{})[x.did||('s'+x.no)];
+   if(!rec[k]){rec[k]={t:x.t,no:x.no,at:Date.now(),it:itx(x),tot:x.total,sale:x};ch=1;skQ.push({n:fnm(x),b:skBlob(x)})}
+   if(tx.length<3)tx.push('#'+x.no+' '+itx(x)+(e?' ['+e.c+']':''))});
+  window.__stkTxt=tx.length?L('আটকে আছে: ','Stuck: ')+tx.join(' | '):'';
+  Object.keys(rec).forEach(function(k){var r=rec[k],cur=H.filter(function(x){return x&&x.t===r.t})[0];if(cur&&!cur.pn&&!r.ok){r.ok=1;r.okAt=Date.now();ch=1}if(r.ok&&Date.now()-r.okAt>14*864e5){delete rec[k];ch=1}});
+  if(ch)skSet(rec);skNext()}catch(e){}}
+ setInterval(stkRun,30*1000);setTimeout(stkRun,6000);
+ function skRows(){var rec=skGet();return Object.keys(rec).sort(function(a,b){return rec[b].t-rec[a].t}).map(function(k){var r=rec[k];return'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line,#eee)"><div style="min-width:0"><b>#'+r.no+' · '+when(r.t)+'</b><div class="mute" style="font-size:12px">'+esc(r.it)+' · '+(+r.tot||0).toFixed(2)+' · '+(r.ok?'<span style="color:#1a7f37">'+L('সিঙ্ক হয়েছে','Synced')+'</span>':'<span style="color:#b42318">'+L('আটকে আছে','Stuck')+'</span>')+'</div></div><button onclick="SF.sk(\''+k+'\')">'+L('ডাউনলোড','Download')+'</button></div>'}).join('')}
  function retry(){if(!CU||!window.FB||navigator.onLine===false){toast(L('নেট বা লগইন নেই, সিঙ্ক হবে না','Offline or logged out'));return}
   try{push();H.forEach(function(x){if(x&&x.pn)cSale(x)});FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}catch(e){}toast(L('সিঙ্ক চেষ্টা চলছে','Retrying sync'))}
  var RS={manual:['হাতে','Manual'],daily:['দৈনিক','Daily'],close:['সেশন শেষ','Session end'],'near-limit':['লিমিটের কাছে','Near limit'],unsynced:['সিঙ্ক বাকি','Unsynced'],'sync-shrink':['সিঙ্কে ডেটা কমেছে','Sync shrink'],'before-restore':['ফেরানোর আগে','Before restore']};
@@ -2235,8 +2254,8 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
   +L('সিঙ্ক বাকি: ','Waiting to sync: ')+n+'<br>'+L('সর্বশেষ ব্যাকআপ: ','Last backup: ')+(t?when(t)+(rs?' ('+esc(rl(rs))+')':''):'-')+'<br>'
   +L('ব্যাকআপ ফোল্ডার: ','Backup folder: ')+(dirH?esc(dirH.name):'Downloads')+(window.__dgTxt?'<br><b style="color:#b42318">'+L('সিঙ্ক আটকানোর কারণ: ','Why sync is stuck: ')+esc(window.__dgTxt)+'</b>':'')+'</div></div>'
   +'<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="pri" onclick="SF.now()">'+L('এখনই ব্যাকআপ','Backup now')+'</button>'+(window.showDirectoryPicker?'<button onclick="SF.dir()">'+L('ফোল্ডার বাছুন','Choose folder')+'</button>':'')+'<button onclick="SF.file()">'+L('ফাইল থেকে ফিরিয়ে আনুন','Restore from file')+'</button><button onclick="SF.sync()">'+L('এখনই সিঙ্ক চেষ্টা','Retry sync')+'</button></div>'
-  +'<div class="box"><div class="hd"><b>'+L('ডিভাইসের স্ন্যাপশট','Device snapshots')+'</b></div><div id="sfsn"></div></div>'}
- window.SF={page:page,now:function(){bk('manual',true)},dir:pick,file:rsFile,rs:rsSnap,dl:dlSnap,sync:retry,bk:bk,heal:heal,why:dgWhy};
+  +(skRows()?'<div class="box"><div class="hd"><b>'+L('আটকে থাকা বিক্রির ব্যাকআপ','Stuck-sale backups')+'</b></div>'+skRows()+'</div>':'')+'<div class="box"><div class="hd"><b>'+L('ডিভাইসের স্ন্যাপশট','Device snapshots')+'</b></div><div id="sfsn"></div></div>'}
+ window.SF={sk:function(k){var r=skGet()[k];if(r)dl(fnm(r.sale),skBlob(r.sale))},page:page,now:function(){bk('manual',true)},dir:pick,file:rsFile,rs:rsSnap,dl:dlSnap,sync:retry,bk:bk,heal:heal,why:dgWhy};
  /* daily/session-end backups now also keep a device snapshot and use the chosen folder */
  var _ab=window.autoBk;window.autoBk=function(){try{if(!relOn(14))return _ab&&_ab();if(!H.length)return;bk('daily',true)}catch(e){}};
  /* guard: cloud snapshot much smaller than local sales -> keep a copy first (original sync code is not changed) */
@@ -2255,16 +2274,16 @@ setInterval(function(){if(CU&&window.FB&&ss!=='on'&&navigator.onLine!==false&&!d
    fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
     if(v&&+v.build>(+window.APP_BUILD||0))return res(L('এই ডিভাইসে পুরোনো ভার্সন। Ctrl+Shift+R দিয়ে রিফ্রেশ করুন।','Old version on this device. Refresh with Ctrl+Shift+R.'));
     if(ss==='err')return res(L('সার্ভার সংযোগে ত্রুটি। আবার লগইন করুন বা অ্যাডমিনকে জানান।','Server connection error. Log in again or tell the admin.'));
-    res(old?L('নেট ঠিক আছে কিন্তু সার্ভার বিক্রি নিচ্ছে না। অ্যাকাউন্ট বা সিকিউরিটি রুলস দেখতে হবে, অ্যাডমিনকে জানান।','Network is fine but the server is not accepting sales. Account or security rules need checking; tell the admin.'):L('সিঙ্ক চেষ্টা চলছে।','Retrying sync.'))}).catch(function(){res(L('ভার্সন যাচাই করা গেল না। নেট দুর্বল হতে পারে।','Could not check the version. The connection may be weak.'))})};
+    res(old?L('নেট ঠিক আছে কিন্তু সার্ভার বিক্রি নিচ্ছে না। অ্যাকাউন্ট বা সিকিউরিটি রুলস দেখতে হবে, অ্যাডমিনকে জানান।','Network is fine but the server is not accepting sales. Account or security rules need checking; tell the admin.')+(function(){var e=window.__se&&Object.keys(window.__se)[0];return e?' ('+window.__se[e].c+')':''})():L('সিঙ্ক চেষ্টা চলছে।','Retrying sync.'))}).catch(function(){res(L('ভার্সন যাচাই করা গেল না। নেট দুর্বল হতে পারে।','Could not check the version. The connection may be weak.'))})};
   fetch('https://firestore.googleapis.com/',{mode:'no-cors',cache:'no-store'}).then(ok,function(){clearTimeout(tm);res(L('এই নেটওয়ার্ক Firebase ধরছে না (ওয়াইফাই, ফায়ারওয়াল, DNS বা অ্যান্টিভাইরাস দেখুন)।','This network is not reaching Firebase (check Wi-Fi, firewall, DNS or antivirus).'))})}
  var dgT=0;function dgRun(){try{if(!relOn(14)||document.hidden)return;var st=0;H.forEach(function(x){if(x&&x.pn&&Date.now()-x.t>3*60*1000)st=1});
   if(!st){window.__dgTxt='';return}if(Date.now()-dgT<2*60*1000)return;dgT=Date.now();dgWhy(function(m){window.__dgTxt=m;try{localStorage.setItem('pos_dg',JSON.stringify({t:Date.now(),m:m}))}catch(e){}})}catch(e){}}
  setInterval(dgRun,60*1000);setTimeout(dgRun,8000);
  /* auto-heal: a sale that stays unsynced is re-sent quietly (only the stuck sales are written; waits grow so the daily limit is safe) */
- var hz=0,hn=0;function heal(){try{if(!relOn(14)||document.hidden||!CU||!window.FB||navigator.onLine===false)return;
-  var st=H.filter(function(x){return x&&x.pn&&Date.now()-x.t>3*60*1000});if(!st.length){hn=0;return}
+ var hz=0,hn=0,tr={};function heal(){try{if(!relOn(14)||document.hidden||!CU||!window.FB||navigator.onLine===false)return;
+  var st=H.filter(function(x){return x&&x.pn&&Date.now()-x.t>3*60*1000});if(!st.length){hn=0;return}st.sort(function(a,b){return (tr[a.t]||0)-(tr[b.t]||0)||a.t-b.t});
   var gap=hn<3?3*60*1000:15*60*1000;if(Date.now()-hz<gap-1000)return;hz=Date.now();hn++;
-  st.slice(0,20).forEach(function(x){cSale(x)});if(ss!=='on'){FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}}catch(e){}}
+  st.slice(0,20).forEach(function(x){tr[x.t]=(tr[x.t]||0)+1;cSale(x)});if(ss!=='on'){FB.stop();FB.listen('pos',onPos,onErr);FB.listen('sales',onSales,onErr)}}catch(e){}}
  setInterval(heal,60*1000);window.addEventListener('online',function(){setTimeout(function(){hz=0;heal()},2500)});
  /* ask the browser to keep this site's data (stops it being cleaned up when the disk is low) */
  setTimeout(function(){try{if(relOn(14)&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}},5000);
@@ -3164,7 +3183,7 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app);let uid=(function(){tr
 try{pi=JSON.parse(localStorage.getItem('qr_img')||'{}');Object.assign(QS,JSON.parse(localStorage.getItem('qr_set')||'{}'))}catch(e){}
 let PQ={},KT='';const PAYM=['bKash','Nagad','Rocket','BanglaQR'],PNM={bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket',BanglaQR:'Bangla QR'},isBD=()=>S.country!='SA';try{PQ=JSON.parse(localStorage.getItem('pq_img')||'{}')}catch(e){}
 let BNI={};try{BNI=JSON.parse(localStorage.getItem('qr_bni')||'{}')}catch(e){} window.ND2F=localStorage.getItem('qr_nd2')==='1';
-window.APP_REL=14;window.APP_BUILD=56;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
+window.APP_REL=14;window.APP_BUILD=57;try{fetch('version.json?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.VJ=j}).catch(function(){})}catch(e){}
 async function nd2Chk(u){if(!u){window.ND2F=false;window.P3F=false;window.UPREL=0;return}try{const s=await getDoc(doc(db,'appcfg','features')),d=s.exists()?s.data():{},g=c=>{c=c||{};return c.mode==='all'||((c.mode==='me'||c.mode==='sel')&&(c.me||[]).includes(u.uid))||(c.mode==='sel'&&(c.shops||[]).includes(u.uid))},on=g(d.v2)||g(d.nd2)||g(d.pos3),nwOk=false;try{var ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,rr=+(d.run&&d.run.rel)||0;nwOk=rr>0&&ct>0&&Date.now()-ct<12096e5;window.NWREL=nwOk?Math.min(rr,window.APP_REL||1):0}catch(e){window.NWREL=0}if(nwOk)on=true;var ch=window.P3F!==on;(function(){var bo=false,br=0,bn=0;[d.up,d.run].forEach(function(c){if(c&&g(c)){var r=+c.rel||0,b=+c.build||0;if(!bo||r>br||(r==br&&b>bn)){br=r;bn=b}bo=true}});window.BLDOK=bo;window.BLDR=br;window.BLDN=bn})();window.UPREL=Math.max(g(d.up)?(+(d.up&&d.up.rel)||0):0,g(d.run)?(+(d.run&&d.run.rel)||0):0);if(!ch&&window.render&&window.__uprl!==window.UPREL){try{window.render()}catch(e){}}window.__uprl=window.UPREL;window.P3F=on;window.ND2F=on;localStorage.setItem('qr_p3',on?'1':'0');localStorage.setItem('qr_nd2',on?'1':'0');if(ch){try{window.render()}catch(e){}}draw()}catch(e){}}
 function bnrFit(im){const c=fitBox(im,960,540);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>95000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}return d}
 function bnrArt(im){const M=520,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.88,d=c.toDataURL('image/webp',q);if(d.indexOf('image/webp')<0)d=c.toDataURL('image/png');while(d.length>110000&&q>.4&&d.indexOf('image/webp')>=0){q-=.1;d=c.toDataURL('image/webp',q)}return d}
